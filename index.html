@@ -133,7 +133,7 @@
     <div class="card">
       <h2>说明</h2>
       <div class="hint">
-        清单在仓库 <code>blogs.csv</code> 里维护，定时任务抓取RSS后按发布时间倒序展示。
+        需要增加博客请编辑 <code>blogs.csv</code> 并提交审核。
       </div>
     </div>
   </aside>
@@ -146,7 +146,7 @@
 
 <script>
 (function () {
-  var PAGE = 80;
+  var PAGE = 15;
   var S = { posts: [], meta: {}, q: "", days: 0, shown: PAGE };
   var $ = function (s) { return document.querySelector(s); };
 
