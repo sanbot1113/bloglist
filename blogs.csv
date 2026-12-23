@@ -1,7 +1,101 @@
 name,site,feed,enabled
-透明创业实验,https://t9t.io/blog/zh,https://t9t.io/blog/zh/rss.xml,1
-阮一峰的网络日志,https://www.ruanyifeng.com/blog/,https://www.ruanyifeng.com/blog/atom.xml,1
-酷 壳 – CoolShell,https://coolshell.cn,http://coolshell.cn/feed,1
-张鑫旭-鑫空间-鑫生活,https://www.zhangxinxu.com/,http://www.zhangxinxu.com/wordpress/?feed=rss2,1
-蚊子前端博客,https://www.xiabingbao.com,https://www.xiabingbao.com/atom.xml,1
-DIYGod - 写代码是热爱，写到世界充满爱!,https://diygod.cc,https://diygod.cc/feed,1
+依铃圈的小站,https://blog.10circle.moe/,https://blog.10circle.moe/feed/,1
+归去如风,https://r2wind.cn/,https://r2wind.cn/atom.xml,1
+第三夏尔 | Third Shire,https://thirdshire.com/,https://thirdshire.com/index.xml,1
+zhwei's Blog,https://zhw.in/,https://zhw.in/index.xml,1
+倾旋的博客,https://payloads.online/,https://payloads.online/index.xml,1
+r0k1s#i,https://weblog.contained.love/,https://weblog.contained.love/rss.xml,1
+atareao con Linux,https://atareao.es,http://www.atareao.es/feed/,1
+既往不恋,https://deusyu.app/,https://deusyu.app/feed.xml,1
+Senraの小窝,https://www.senra.me/,https://www.senra.me/feed,1
+梦断代码,https://blog.zhanghai.me/,https://blog.zhanghai.me/atom.xml,1
+Scateu Blog - S.B.,http://scateu.github.io/,http://scateu.me/feed.xml,1
+韩小韩博客,https://www.vvhan.com,https://www.vvhan.com/rss.xml,1
+影子屋,https://blog.bgme.me/,https://blog.bgme.me/rss.xml,1
+今日 | 有悟 | 有物,https://youwu.today/,https://youwu.today/index.xml,1
+yegle's Blog,https://blog.yegle.net/,https://blog.yegle.net/feeds/all.atom.xml,1
+沉默之沙,https://yukieyun.net/,https://yukieyun.net/index.xml,1
+CCAV - 媚眼如初 岁月如故,https://ccav.me/,https://ccav.me/feed/,1
+Sukka's Blog,https://blog.skk.moe/,https://blog.skk.moe/atom.xml,1
+Bojie Li,https://01.me/,https://01.me/atom.xml,1
+倚窗，听雨,https://blog.coelacanthus.moe/,https://blog.coelacanthus.moe/index.xml,1
+Skyone Blog,https://blog.skyone.dev/,https://blog.skyone.dev/atom.xml,1
+Kulafan Blog,https://www.kulafan.com/,https://www.kulafan.com/atom.xml,1
+Brilliant,http://brilliant.run/,https://feeds2.feedburner.com/Mucid,1
+Panda Home,https://old-panda.com/,https://old-panda.com/atom.xml,1
+小球飞鱼,https://mantyke.icu/,https://mantyke.icu/index.xml,1
+Luozx的数字花园🌳,https://luozx.org/,https://garden.luozx.org/index.xml,1
+BLACK8,https://0x8.net/,https://nodeb.net/index.xml,1
+Geek,https://www.igeekbb.com/,https://www.igeekbb.com/atom.xml,1
+About Me on Yazhou Tang (唐亚周),https://www.tangda.me/,https://www.tangda.me/index.xml,1
+俊介历险记,https://www.alrcly.com/,https://www.alrcly.com/feed.xml,1
+Andy Stewart,https://manateelazycat.github.io/,https://manateelazycat.github.io/feed.xml,1
+Non-existent World,https://nano.ac/,https://nano.ac/atom.xml,1
+花墨,https://flowersink.com/,https://flowersink.com/rss.xml,1
+I am LAZY bones?,https://luy.li,http://luy.li/feed/,1
+陪她去流浪,https://blog.twofei.com,https://blog.twofei.com/rss,1
+Digital Evergarden,https://hee.ink/,https://hee.ink/index.xml,1
+Apeiron 的博客,https://zhangke.space,https://zhangke.space/feed/,1
+喵's StackHarbor,https://sh.alynx.one/,https://sh.alynx.one/atom.xml,1
+Albus' Pensieve | 邓布利多的冥想盆,https://albuspensieve.github.io/,https://pensieve.wangxindi.org/feed.xml,1
+胡拉图说,https://hulatu.com/,https://hulatu.com/index.xml,1
+埃洛提卡领域 EroTiCA Domain,https://blog.shenmo.tech/,https://blog.shenmo.tech/index.xml,1
+ssr's blog,https://leanhe.dev/,https://leanhe.dev/index.xml,1
+追梦人博客Dream.ren,https://dream.ren,https://dream.ren/feed,1
+Miableem | Life online 二三事,https://miableem.com/,https://miableem.com/feed.xml,1
+0x7f Blog | Yukari Chiba 博客,https://0x7f.cc/,https://0x7f.cc/atom.xml,1
+aisuneko/blog,https://aisuneko.moe/,https://aisuneko.moe/atom.xml,1
+古是,https://adminsun.com,https://adminsun.com/feed,1
+清华大学 TUNA 协会,https://tuna.moe/,https://tuna.moe/feed.xml,1
+Cytrogen 的个人博客,https://blog.cytrogen.icu/,https://blog.cytrogen.icu/atom.xml,1
+椒盐豆豉,https://blog.douchi.space/,https://blog.douchi.space/index.xml,1
+卡瓦邦噶！,https://www.kawabangga.com,https://www.kawabangga.com/feed,1
+依云's Blog,https://blog.lilydjwg.me/,https://blog.lilydjwg.me/posts.rss,1
+"Si lo haces, hazlo bien!",https://vctrsnts.codeberg.page/,https://vctrsnts.codeberg.page/index.xml,1
+潮流周刊,https://weekly.tw93.fun/,https://weekly.tw93.fun/rss.xml,1
+西园日报,https://xiyuan.wiki/,https://xiyuan.wiki/feed/,1
+花開未央,https://sizheng.org/,https://sizheng.org/feed/,1
+贤民的博客,https://www.xianmin.org/,http://www.xianmin.org/index.xml,1
+Dvel's Blog,https://dvel.me/,https://dvel.me/index.xml,1
+好好学习的郝,https://www.voidking.com/,https://www.voidking.com/atom.xml,1
+Alendia's Blog,https://alendia.dev/,https://alendia.dev/atom.xml,1
+回声,https://iecho.cc,https://iecho.cc/atom.xml,1
+Uros Popovic,https://popovicu.com/,https://popovicu.com/rss.xml,1
+Lan Tian @ Blog,https://lantian.pub/,https://lantian.pub/rss2.xml,1
+Cryolitia's blog,https://cryolitia.github.io/,https://cryolitia.beiyan.us/index.xml,1
+木匣子,https://blog.mutoo.im/,https://blog.mutoo.im/atom.xml,1
+plantegg,https://plantegg.github.io/,https://plantegg.github.io/atom.xml,1
+李一桃 🍑,https://yitaoli2023.github.io/yitaoli/,https://yitaoli2023.github.io/yitaoli/index.xml,1
+ring0 Blog,https://ring0.de/,https://ring0.de/index.xml,1
+雨夹雪,https://mizore.blog/,https://mizore.blog/feed.xml,1
+Coding Husky,https://ericfu.me/,https://ericfu.me/atom.xml,1
+囧克斯,https://jiongks.name/,https://jiongks.name/atom.xml,1
+Hello! I'm 0o酱,https://blog.im0o.top/,https://blog.im0o.top/atom.xml,1
+Long Luo's Life Notes,https://www.longluo.me/,https://www.longluo.me/atom.xml,1
+4G Spaces,http://blog.youxu.info,https://blog.youxu.info/feed.xml,1
+叶寻的博客,https://cyrusyip.org/zh-cn/,https://cyrusyip.org/zh-cn/index.xml,1
+Yuanji's Blog,https://blog.yuanji.dev,https://blog.yuanji.dev/feed/,1
+Cynosura,https://cynosura.one/,https://cynosura.one/rss.xml,1
+Home on wd and cc,https://wdicc.com/,http://wdicc.com/atom.xml,1
+岁月何须溪上记,http://shojo.ink/,https://shojo.ink/index.xml,1
+宝硕博客,https://blog.baoshuo.ren,https://blog.baoshuo.ren/atom.xml,1
+梁三川,https://liangmouyin.com/,https://liangmouyin.com/index.xml,1
+Yachen's Blog,https://yachen.com,https://yachen.com/feed/,1
+Xuanwo's Blog,https://xuanwo.io/,https://xuanwo.io/index.xml,1
+Matchy@blog,https://blog.matchy.bio/,https://blog.matchy.bio/index.xml,1
+zzxworld,https://www.zzxworld.com,https://www.zzxworld.com/feed.xml,1
+此方方有限公司,https://blog.konata.vip/,https://blog.konata.vip/?feed=rss2,1
+Piggy's Blog,https://blog.piggy.moe/en/,https://blog.piggy.moe/en/index.xml,1
+Macin,https://macin.org/,https://macin.org/atom.xml,1
+也就这样，,https://type.so/,https://type.so/feed/,1
+Innei,https://innei.in,https://innei.in/feed,1
+Farseerfc的小窝,https://farseerfc.me/zhs/,https://farseerfc.me/zhs/feeds/atom.xml,1
+Verne in GitHub,https://blog.einverne.info,https://einverne.github.io/rss.xml,1
+晓雨杂记,https://www.notbigcake.net/,https://www.lihaoyu.cn/atom.xml,1
+Architecting Life,https://xujiwei.com/blog,https://feeds.feedburner.com/xujiwei,1
+TaurusXin 的独立博客,https://www.taurusxin.com/,https://www.taurusxin.com/index.xml,1
+拾遗记,https://blog.imkasen.com/,https://blog.imkasen.com/atom.xml,1
+云风的 BLOG,https://blog.codingnow.com/,http://blog.codingnow.com/atom.xml,1
+主页 on 刘家财的个人网站,https://liujiacai.net/,https://liujiacai.net/index.xml,1
+Home on 老刘博客,https://www.iliu.org/,https://www.iliu.org/index.xml,1
+林间杂记,https://somlar.com/,https://somlar.com/rss.xml,1
