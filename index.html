@@ -8,7 +8,34 @@
 <meta name="keywords" content="按文索骥,独立博客,RSS,博客聚合,中文博客,博客订阅,文章汇总">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#1f5fd6">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+<script>
+/* 首帧前确定主题，避免闪烁；偏好：auto（默认）/light/dark */
+(function () {
+  var d = document.documentElement;
+  function pref() {
+    try { var v = localStorage.getItem("theme"); return (v === "light" || v === "dark") ? v : "auto"; }
+    catch (e) { return "auto"; }
+  }
+  function resolve(p) {
+    if (p !== "auto") return p;
+    try { return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+    catch (e) { return "light"; }
+  }
+  function apply() {
+    var t = resolve(pref());
+    d.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (m) m.setAttribute("content", t === "dark" ? "#0b1120" : "#1f5fd6");
+    return t;
+  }
+  apply();
+  try {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", function () { if (pref() === "auto") apply(); });
+  } catch (e) {}
+  window.__theme = { pref: pref, apply: apply };
+})();
+</script>
 <link rel="canonical" href="https://www.bloglist.cn/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="按文索骥">
@@ -32,7 +59,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5fd6'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%23fff'/%3E%3Cpath d='M16 13c4 0 7 3 7 7M16 17c2 0 3 1.4 3 3' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
-    color-scheme:light dark;
+    color-scheme:light;
     --bg:#f6faff; --bg-grad-1:#eef6ff; --panel:#ffffff; --ink:#16233a; --ink-2:#475872; --ink-3:#5c6d87;
     --line:#d5e1f2; --line-strong:#7089ab; --brand:#1f5fd6; --brand-soft:#e8f0fe; --brand-ink:#1746b8;
     --ok:#0f7a4d; --bad:#c12b2b;
@@ -42,16 +69,15 @@
     --toolbar-bg:rgba(246,250,255,.94); --hover-bg:#ffffff;
     --sk-1:#e8f0fe; --sk-2:#f7fbff; --focus-ring:rgba(31,95,214,.18);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0e1524; --bg-grad-1:#0b1120; --panel:#141d31; --ink:#dce6f5; --ink-2:#9fb0c8; --ink-3:#7e90aa;
-      --line:#243149; --line-strong:#3a4b66; --brand:#5b8dff; --brand-soft:#1a2a4a; --brand-ink:#8db1ff;
-      --ok:#3ecf8e; --bad:#ff7b7b;
-      --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
-      --input-bg:#101a2c; --seg-bg:#1a2740; --on-bg:#233154; --kbd-bg:#0e1524;
-      --toolbar-bg:rgba(14,21,36,.92); --hover-bg:#141d31;
-      --sk-1:#1a2438; --sk-2:#121a2b; --focus-ring:rgba(91,141,255,.28);
-    }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0e1524; --bg-grad-1:#0b1120; --panel:#141d31; --ink:#dce6f5; --ink-2:#9fb0c8; --ink-3:#7e90aa;
+    --line:#243149; --line-strong:#3a4b66; --brand:#5b8dff; --brand-soft:#1a2a4a; --brand-ink:#8db1ff;
+    --ok:#3ecf8e; --bad:#ff7b7b;
+    --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
+    --input-bg:#101a2c; --seg-bg:#1a2740; --on-bg:#233154; --kbd-bg:#0e1524;
+    --toolbar-bg:rgba(14,21,36,.92); --hover-bg:#141d31;
+    --sk-1:#1a2438; --sk-2:#121a2b; --focus-ring:rgba(91,141,255,.28);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -64,6 +90,22 @@
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* 主题切换按钮 */
+  .theme-btn{
+    position:fixed;top:20px;right:20px;z-index:30;
+    width:42px;height:42px;border-radius:12px;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink-2);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+    transition:color .15s,border-color .15s;
+  }
+  @media (max-width:600px){ .theme-btn{top:14px;right:14px} }
+  .theme-btn:hover{color:var(--brand-ink);border-color:var(--line-strong)}
+  .theme-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .theme-btn svg{width:19px;height:19px;display:none}
+  .theme-btn[data-mode="auto"] .i-auto{display:block}
+  .theme-btn[data-mode="light"] .i-sun{display:block}
+  .theme-btn[data-mode="dark"] .i-moon{display:block}
 
   /* 头部 */
   header{padding:80px 0 24px}
@@ -148,6 +190,12 @@
 </style>
 </head>
 <body>
+
+<button id="themeToggle" class="theme-btn" data-mode="auto" aria-label="切换明暗主题" title="当前：自动（跟随系统）">
+  <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"></path><path d="M20 14a8 8 0 0 1-10-10 8 8 0 1 0 10 10z" fill="currentColor" stroke="none" opacity="0.35"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"></path></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+</button>
 
 <header class="wrap">
   <h1>按文索骥</h1>
@@ -351,6 +399,31 @@
   });
   var repo = $("#repo");
   if (repo) repo.href = "https://github.com/xtod/blog-feeds";
+
+  var themeBtn = $("#themeToggle");
+  if (themeBtn) {
+    var MODE_NAME = { auto: "自动（跟随系统）", light: "浅色", dark: "深色" };
+    var SYNC_KEY = "theme";
+    var NEXT = { auto: "light", light: "dark", dark: "auto" };
+
+    function curPref() {
+      return window.__theme ? window.__theme.pref() : "auto";
+    }
+    function paintBtn() {
+      var p = curPref();
+      themeBtn.setAttribute("data-mode", p);
+      themeBtn.title = "当前：" + MODE_NAME[p] + "，点击切换";
+      themeBtn.setAttribute("aria-label", "主题：" + MODE_NAME[p] + "，点击切换");
+    }
+    themeBtn.addEventListener("click", function () {
+      var next = NEXT[curPref()] || "auto";
+      try { localStorage.setItem(SYNC_KEY, next); } catch (e) {}
+      if (window.__theme) window.__theme.apply();
+      paintBtn();
+    });
+    paintBtn();
+  }
+
   boot();
 })();
 </script>
