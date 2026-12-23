@@ -66,21 +66,11 @@
   @media (max-width:900px){ main{grid-template-columns:1fr;gap:18px} }
 
   /* 列表 */
-  .group{margin-bottom:8px}
-  .group-h{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font-size:13px;color:var(--ink-2)}
-  .group-h .day{font-weight:650;color:var(--ink)}
-  .group-h .line{flex:1;height:1px;background:var(--line)}
-  .group-h .cnt{font-variant-numeric:tabular-nums;color:var(--ink-3)}
-  .group:first-child .group-h{margin-top:6px}
-
   .item{
-    display:flex;gap:14px;padding:12px 14px;border-radius:12px;
+    padding:12px 14px;border-radius:12px;
     border:1px solid transparent;transition:background .15s,border-color .15s;
   }
   .item:hover{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
-  .item .bar{flex:0 0 3px;border-radius:3px;background:var(--brand-soft);margin:3px 0}
-  .item:hover .bar{background:var(--brand)}
-  .item-main{min-width:0;flex:1}
   .item h3{margin:0;font-size:15.5px;line-height:1.45;font-weight:550;letter-spacing:-.005em}
   .item h3 a{display:inline;background-image:linear-gradient(var(--brand),var(--brand));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .2s}
   .item:hover h3 a{background-size:100% 1px;color:var(--brand-ink)}
@@ -93,29 +83,9 @@
 
   /* 侧栏 */
   aside{position:sticky;top:86px;display:flex;flex-direction:column;gap:14px}
-  @media (max-width:900px){ aside{position:static} .src-list{max-height:46vh} }
+  @media (max-width:900px){ aside{position:static} }
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 8px;box-shadow:var(--shadow)}
-  .card h2{font-size:13px;margin:0 0 10px;color:var(--ink-2);font-weight:650;display:flex;justify-content:space-between;align-items:center}
-  .card h2 button{font-size:12px;color:var(--brand-ink);font-weight:500}
-  details.card{padding:14px}
-  details.card > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--ink-2);margin:0}
-  details.card > summary::-webkit-details-marker{display:none}
-  details.card > summary .chev{margin-left:auto;color:var(--ink-3);transition:transform .18s}
-  details.card[open] > summary{margin-bottom:10px}
-  details.card[open] > summary .chev{transform:rotate(90deg)}
-  details.card > summary .clr{font-size:12px;color:var(--brand-ink);font-weight:500;padding:2px 4px;border-radius:6px}
-  details.card > summary .clr:hover{background:var(--brand-soft)}
-  .src-list{max-height:420px;overflow:auto;margin:0 -6px;padding:0 6px}
-  .src-list::-webkit-scrollbar{width:6px}
-  .src-list::-webkit-scrollbar-thumb{background:#dbe7f8;border-radius:3px}
-  .src-list::-webkit-scrollbar-track{background:transparent}
-  .src-row{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;font-size:13px;width:100%;text-align:left}
-  .src-row:hover{background:#f5f9ff}
-  .src-row.on{background:var(--brand-soft)}
-  .src-row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
-  .src-row .n{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px;background:var(--idle)}
-  .dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)}
+  .card h2{font-size:13px;margin:0 0 10px;color:var(--ink-2);font-weight:650}
   .hint{font-size:12px;color:var(--ink-3);line-height:1.7;padding:0 2px 6px}
   .hint code{background:#eef4fd;border-radius:4px;padding:1px 4px;font-size:11.5px}
 
@@ -160,15 +130,11 @@
 <main class="wrap">
   <section id="list"><div class="skeleton"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></section>
   <aside>
-    <details class="card" id="srcCard" open>
-      <summary><span>订阅源</span><button id="clearSrc" class="clr" hidden>清除筛选</button><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg></summary>
-      <div class="src-list" id="srcList"></div>
-    </details>
     <div class="card">
       <h2>说明</h2>
       <div class="hint">
-        清单在仓库 <code>blogs.csv</code> 里维护，定时任务抓取 RSS 后生成静态数据。<br>
-        圆点表示源的健康状态：正常 / 抓取失败。
+        清单在仓库 <code>blogs.csv</code> 里维护，定时任务抓取 RSS 后按发布时间倒序展示。<br>
+        点击标题直达原文。
       </div>
     </div>
   </aside>
@@ -182,7 +148,7 @@
 <script>
 (function () {
   var PAGE = 80;
-  var S = { posts: [], meta: {}, feeds: [], q: "", days: 0, src: "", shown: PAGE };
+  var S = { posts: [], meta: {}, q: "", days: 0, shown: PAGE };
   var $ = function (s) { return document.querySelector(s); };
 
   function esc(s) {
@@ -206,22 +172,10 @@
   function fmtDate(d, withYear) {
     return (withYear ? d.getFullYear() + "-" : "") + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
-  function dayKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
-  function dayLabel(d) {
-    var now = new Date(), today = dayKey(now);
-    var y = new Date(now.getTime() - 86400000);
-    var wd = "日一二三四五六"[d.getDay()];
-    var base = d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日 · 周" + wd;
-    if (dayKey(d) === today) return "今天 · " + base;
-    if (dayKey(d) === dayKey(y)) return "昨天 · " + base;
-    return base;
-  }
-
   function filtered() {
     var q = S.q.trim().toLowerCase();
     var now = Date.now(), cutoff = S.days ? now - S.days * 86400000 : 0;
     return S.posts.filter(function (p) {
-      if (S.src && p.source_slug !== S.src) return false;
       if (cutoff) {
         var d = parse(p.published);
         if (!d || d.getTime() < cutoff) return false;
@@ -237,34 +191,14 @@
   function render() {
     var list = filtered();
     var shown = list.slice(0, S.shown);
-    var html = [], lastDay = null, i;
-
-    for (i = 0; i < shown.length; i++) {
-      var p = shown[i], d = parse(p.published);
-      var key = d ? dayKey(d) : "unknown";
-      if (key !== lastDay) {
-        if (lastDay !== null) html.push("</div>");
-        var cnt = 0;
-        for (var j = i; j < list.length; j++) {
-          var dj = parse(list[j].published);
-          if ((dj ? dayKey(dj) : "unknown") !== key) break;
-          cnt++;
-        }
-        html.push('<div class="group"><div class="group-h"><span class="day">' +
-          (d ? esc(dayLabel(d)) : "时间未知") + '</span><span class="line"></span><span class="cnt">' +
-          cnt + " 篇</span></div>");
-        lastDay = key;
-      }
-      html.push(
-        '<article class="item"><span class="bar"></span><div class="item-main">' +
+    var html = shown.map(function (p) {
+      return '<article class="item">' +
         '<h3><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + "</a></h3>" +
         '<div class="meta"><span class="src">' + esc(p.source) + "</span>" +
         '<span class="sep"></span><time datetime="' + esc(p.published || "") + '" title="' +
         esc(p.published || "") + '">' + esc(p.published ? rel(p.published) : "时间未知") + "</time>" +
-        "</div></div></article>"
-      );
-    }
-    if (lastDay !== null) html.push("</div>");
+        "</div></article>";
+    });
 
     if (!shown.length) {
       html = ['<div class="empty"><div class="big">没有匹配的文章</div>换个关键词，或把时间范围放宽一点。</div>'];
@@ -278,27 +212,6 @@
 
     Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (b) {
       b.classList.toggle("on", Number(b.dataset.days) === S.days);
-    });
-    Array.prototype.forEach.call(document.querySelectorAll(".src-row"), function (r) {
-      r.classList.toggle("on", r.dataset.slug === S.src);
-    });
-    $("#clearSrc").hidden = !S.src;
-  }
-
-  function renderSources() {
-    var rows = S.feeds.map(function (f) {
-      var cls = f.ok ? "ok" : (f.fail_streak > 0 ? "bad" : "");
-      var title = f.ok ? "正常" : ("失败" + (f.error ? "：" + f.error : ""));
-      return '<button class="src-row" data-slug="' + esc(f.slug) + '" title="' + esc(title) + '｜' + esc(f.site) + '">' +
-        '<span class="dot ' + cls + '"></span><span class="name">' + esc(f.name) + "</span>" +
-        '<span class="n">' + (f.count || 0) + "</span></button>";
-    }).join("");
-    $("#srcList").innerHTML = rows || '<div class="hint">暂无源</div>';
-    Array.prototype.forEach.call(document.querySelectorAll(".src-row"), function (r) {
-      r.onclick = function () {
-        S.src = S.src === r.dataset.slug ? "" : r.dataset.slug;
-        S.shown = PAGE; render();
-      };
     });
   }
 
@@ -324,14 +237,11 @@
   }
 
   function boot() {
-    var card = $("#srcCard");
-    if (card && window.matchMedia("(max-width: 900px)").matches) card.open = false;
-    Promise.all([get("data/posts.json"), get("data/meta.json"), get("data/feeds.json")])
+    Promise.all([get("data/posts.json"), get("data/meta.json")])
       .then(function (res) {
         S.posts = res[0].posts || [];
         S.meta = res[1] || {};
-        S.feeds = res[2].sources || [];
-        renderStats(); renderSources(); render();
+        renderStats(); render();
       })
       .catch(function (e) {
         $("#list").innerHTML = '<div class="empty"><div class="big">数据加载失败</div>' +
@@ -349,7 +259,6 @@
     var b = e.target.closest("button[data-days]"); if (!b) return;
     S.days = Number(b.dataset.days); S.shown = PAGE; render();
   });
-  $("#clearSrc").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); S.src = ""; S.shown = PAGE; render(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
     if (e.key === "Escape" && document.activeElement === $("#q")) { $("#q").blur(); }
