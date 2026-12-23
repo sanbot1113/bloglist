@@ -5,6 +5,12 @@ on:
     # UTC。0 */6 = 每天 00/06/12/18 UTC，即北京时间 08/14/20/02 点
     - cron: "0 */6 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "blogs.csv"
+      - "scripts/**"
+      - ".github/workflows/update.yml"
 
 permissions:
   contents: write
