@@ -43,6 +43,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "没有变化"
           else
-            git commit -m "chore: update feeds $(date -u +%FT%TZ) [skip ci]"
+            git commit -m "chore: update feeds $(date -u +%FT%TZ)"
             git push
           fi
