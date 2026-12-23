@@ -88,6 +88,14 @@
   .card h2{font-size:15px;margin:0 0 10px;color:var(--ink);font-weight:700}
   .hint{font-size:14px;color:var(--ink-2);line-height:1.8;padding:0 2px 6px}
   .hint code{background:var(--brand-soft);color:var(--ink);border-radius:4px;padding:1px 5px;font-size:13.5px}
+  .hint a{color:var(--brand-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .hint a:hover{color:var(--brand)}
+  .hint a code{background:none;padding:0;color:inherit;font-size:inherit}
+  .hint-action{
+    display:inline-block;margin-top:12px;padding:8px 12px;border:1px solid var(--line-strong);
+    border-radius:10px;background:#fff;color:var(--brand-ink);font-weight:600;text-decoration:none;
+  }
+  .hint-action:hover{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink)}
 
   /* 状态 */
   .empty{text-align:center;padding:60px 20px;color:var(--ink-2);font-size:16px}
@@ -101,7 +109,7 @@
   footer a:hover{text-decoration:underline}
 
   /* 键盘焦点可见（WCAG 2.4.7） */
-  .seg button:focus-visible,.more:focus-visible,.item h3 a:focus-visible,.search input:focus-visible{
+  .seg button:focus-visible,.more:focus-visible,.item h3 a:focus-visible,.search input:focus-visible,.hint a:focus-visible{
     outline:2px solid var(--brand);outline-offset:2px;
   }
 </style>
@@ -139,7 +147,10 @@
     <div class="card">
       <h2>说明</h2>
       <div class="hint">
-        需要增加博客请编辑 <code>blogs.csv</code> 并提交审核。
+        需要增加博客请编辑
+        <a href="https://github.com/xtod/blog-feeds/blob/main/blogs.csv" target="_blank" rel="noopener noreferrer"><code>blogs.csv</code></a>
+        并提交审核。
+        <a class="hint-action" href="https://github.com/xtod/blog-feeds/edit/main/blogs.csv" target="_blank" rel="noopener noreferrer">前往编辑并提交 →</a>
       </div>
     </div>
   </aside>
