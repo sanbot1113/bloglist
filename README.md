@@ -6,19 +6,6 @@
 
 只显示**文章标题、站点名称、更新时间**，点击标题直达原文，不抓取正文。
 
-## 结构
-
-```
-blogs.csv                  博客清单（name, site, feed, enabled）
-scripts/fetch.py           抓取脚本（纯标准库，无第三方依赖）
-data/posts.json            最新文章，按发布时间倒序
-data/feeds.json            每个源的健康状态
-data/meta.json             本次运行汇总（源数、成功/失败、耗时）
-data/state.json            源状态缓存，用于失败降级
-index.html                 展示页（单文件，原生 JS）
-.github/workflows/update.yml  定时抓取并提交数据
-```
-
 ## 添加博客
 
 在 `blogs.csv` 末尾加一行：
@@ -38,14 +25,13 @@ index.html                 展示页（单文件，原生 JS）
 
 ## 页面
 
-GitHub Pages 从 `main` 分支根目录发布，访问 `https://xtod.github.io/blog-feeds/`。
+GitHub Pages 从 `main` 分支根目录发布，访问 `https://www.bloglist.cn/`。
 
-本地预览（`file://` 打开读不到 JSON，需要起一个静态服务）：
+本地预览：
 
 ```bash
 cd blog-feeds
 python -m http.server 8000
-# 打开 http://localhost:8000
 ```
 
 ## 本地手动抓取
