@@ -7,7 +7,7 @@
 ## 结构
 
 ```
-blogs.csv                  博客清单（name, site, feed, tags, enabled）
+blogs.csv                  博客清单（name, site, feed, enabled）
 scripts/fetch.py           抓取脚本（纯标准库，无第三方依赖）
 data/posts.json            最新文章，按发布时间倒序
 data/feeds.json            每个源的健康状态
@@ -22,11 +22,10 @@ index.html                 展示页（单文件，原生 JS）
 在 `blogs.csv` 末尾加一行：
 
 ```csv
-名称,https://example.com,https://example.com/feed,标签1; 标签2,1
+名称,https://example.com,https://example.com/feed,1
 ```
 
 - `feed` 留空时会自动从站点 `<link rel="alternate">` 和常见路径（`/feed`、`/rss.xml`、`/atom.xml`、`/index.xml`）里发现。
-- `tags` 用分号分隔，页面上可点击筛选。
 - `enabled` 填 `0` 可临时停用某个源，不删除记录。
 
 ## 抓取与发布

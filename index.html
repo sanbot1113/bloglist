@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>博客订阅 · 最新文章</title>
+<title>按文索骥</title>
 <meta name="description" content="中文独立博客的最近更新汇总，只显示标题、站点与更新时间。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6fed'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%23fff'/%3E%3Cpath d='M16 13c4 0 7 3 7 7M16 17c2 0 3 1.4 3 3' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6fed'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%23fff'/%3E%3Cpath d='M16 13c4 0 7 3 7 7M16 17c2 0 3 1.4 3 3' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -61,17 +61,6 @@
   .seg button{padding:7px 13px;border-radius:9px;font-size:13px;color:var(--ink-2);white-space:nowrap}
   .seg button.on{background:#fff;color:var(--brand-ink);font-weight:600;box-shadow:0 1px 3px rgba(31,79,208,.12)}
 
-  /* 标签 */
-  .tags{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 2px}
-  .tags::-webkit-scrollbar{display:none}
-  .chip{
-    white-space:nowrap;font-size:12.5px;padding:5px 11px;border-radius:999px;
-    border:1px solid var(--line);background:#fff;color:var(--ink-2);transition:.15s;
-  }
-  .chip span{opacity:.55;margin-left:3px;font-size:11.5px}
-  .chip:hover{border-color:#c8dbfb;color:var(--brand-ink)}
-  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-
   /* 布局 */
   main{display:grid;grid-template-columns:1fr 258px;gap:28px;padding:22px 0 60px;align-items:start}
   @media (max-width:900px){ main{grid-template-columns:1fr;gap:18px} }
@@ -99,9 +88,6 @@
   .src{color:var(--brand-ink);font-weight:550}
   .meta .sep{width:3px;height:3px;border-radius:50%;background:var(--ink-3);opacity:.6}
   .meta time{font-variant-numeric:tabular-nums}
-  .item .tags-inline{display:inline-flex;gap:6px;flex-wrap:wrap}
-  .item .t{background:var(--brand-soft);color:var(--brand-ink);border-radius:6px;padding:1px 6px;font-size:11.5px}
-
   .more{display:block;width:100%;margin:24px 0 0;padding:12px;border:1px dashed #cfdff8;border-radius:12px;color:var(--brand-ink);font-size:13.5px;background:#fff}
   .more:hover{background:var(--brand-soft);border-color:#b9cffa}
 
@@ -149,7 +135,7 @@
 <header class="wrap">
   <div class="brand">
     <span class="dot-logo"></span>
-    <h1>博客订阅</h1>
+    <h1>按文索骥</h1>
   </div>
   <p class="sub">关注的中文独立博客最近更新，只保留标题、站点和更新时间，点击标题直达原文。</p>
   <div class="stats" id="stats"></div>
@@ -159,7 +145,7 @@
   <div class="wrap toolbar-inner">
     <label class="search">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-      <input id="q" type="search" placeholder="搜索标题、站点或标签" autocomplete="off">
+      <input id="q" type="search" placeholder="搜索标题或站点" autocomplete="off">
       <kbd>/</kbd>
     </label>
     <div class="seg" id="range">
@@ -169,7 +155,6 @@
       <button data-days="90">近 90 天</button>
     </div>
   </div>
-  <div class="wrap"><div class="tags" id="tags"></div></div>
 </div>
 
 <main class="wrap">
@@ -197,7 +182,7 @@
 <script>
 (function () {
   var PAGE = 80;
-  var S = { posts: [], meta: {}, feeds: [], q: "", days: 0, tag: "", src: "", shown: PAGE };
+  var S = { posts: [], meta: {}, feeds: [], q: "", days: 0, src: "", shown: PAGE };
   var $ = function (s) { return document.querySelector(s); };
 
   function esc(s) {
@@ -237,13 +222,12 @@
     var now = Date.now(), cutoff = S.days ? now - S.days * 86400000 : 0;
     return S.posts.filter(function (p) {
       if (S.src && p.source_slug !== S.src) return false;
-      if (S.tag && (p.tags || []).indexOf(S.tag) < 0) return false;
       if (cutoff) {
         var d = parse(p.published);
         if (!d || d.getTime() < cutoff) return false;
       }
       if (q) {
-        var hay = (p.title + " " + p.source + " " + (p.tags || []).join(" ")).toLowerCase();
+        var hay = (p.title + " " + p.source).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -271,16 +255,12 @@
           cnt + " 篇</span></div>");
         lastDay = key;
       }
-      var tags = (p.tags || []).slice(0, 3).map(function (t) {
-        return '<span class="t">' + esc(t) + "</span>";
-      }).join("");
       html.push(
         '<article class="item"><span class="bar"></span><div class="item-main">' +
         '<h3><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + "</a></h3>" +
         '<div class="meta"><span class="src">' + esc(p.source) + "</span>" +
         '<span class="sep"></span><time datetime="' + esc(p.published || "") + '" title="' +
         esc(p.published || "") + '">' + esc(p.published ? rel(p.published) : "时间未知") + "</time>" +
-        (tags ? '<span class="tags-inline">' + tags + "</span>" : "") +
         "</div></div></article>"
       );
     }
@@ -296,9 +276,6 @@
     var more = $("#more");
     if (more) more.onclick = function () { S.shown += PAGE; render(); };
 
-    Array.prototype.forEach.call(document.querySelectorAll("#tags .chip"), function (c) {
-      c.classList.toggle("on", c.dataset.tag === S.tag);
-    });
     Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (b) {
       b.classList.toggle("on", Number(b.dataset.days) === S.days);
     });
@@ -320,23 +297,6 @@
     Array.prototype.forEach.call(document.querySelectorAll(".src-row"), function (r) {
       r.onclick = function () {
         S.src = S.src === r.dataset.slug ? "" : r.dataset.slug;
-        S.shown = PAGE; render();
-      };
-    });
-  }
-
-  function renderTags() {
-    var cnt = {};
-    S.posts.forEach(function (p) {
-      (p.tags || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; });
-    });
-    var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 16);
-    $("#tags").innerHTML = top.map(function (t) {
-      return '<button class="chip" data-tag="' + esc(t) + '">' + esc(t) + ' <span style="opacity:.55">' + cnt[t] + "</span></button>";
-    }).join("");
-    Array.prototype.forEach.call(document.querySelectorAll("#tags .chip"), function (c) {
-      c.onclick = function () {
-        S.tag = S.tag === c.dataset.tag ? "" : c.dataset.tag;
         S.shown = PAGE; render();
       };
     });
@@ -371,7 +331,7 @@
         S.posts = res[0].posts || [];
         S.meta = res[1] || {};
         S.feeds = res[2].sources || [];
-        renderStats(); renderTags(); renderSources(); render();
+        renderStats(); renderSources(); render();
       })
       .catch(function (e) {
         $("#list").innerHTML = '<div class="empty"><div class="big">数据加载失败</div>' +

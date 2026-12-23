@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """抓取 blogs.csv 里的 RSS/Atom，生成静态数据。
 
-只提取：标题、原文链接、发布时间、所属站点、标签。不抓正文。
+只提取：标题、原文链接、发布时间、所属站点。不抓正文。
 纯标准库实现，无第三方依赖。
 
 输出：
@@ -288,7 +288,6 @@ def load_sources():
             name = (row.get("name") or "").strip()
             site = (row.get("site") or "").strip()
             feed = (row.get("feed") or "").strip()
-            tags = [t.strip() for t in re.split(r"[;；,，]", row.get("tags") or "") if t.strip()]
             enabled = (row.get("enabled") or "1").strip().lower()
             if not name or not (site or feed):
                 continue
@@ -299,7 +298,7 @@ def load_sources():
                 continue
             seen.add(key)
             sources.append({"name": name, "site": site or feed, "feed": feed,
-                            "tags": tags[:4], "slug": slugify(site or feed)})
+                            "slug": slugify(site or feed)})
     # slug 冲突时加后缀
     used = {}
     for s in sources:
@@ -482,7 +481,6 @@ def main():
                     "source": src["name"],
                     "source_slug": src["slug"],
                     "site": src["site"],
-                    "tags": src["tags"],
                     "published": iso(pub),
                     "no_date": pub is None,
                 })
@@ -500,7 +498,6 @@ def main():
             "name": src["name"],
             "site": src["site"],
             "feed": found_feed or src["feed"],
-            "tags": src["tags"],
             "slug": src["slug"],
             "ok": status == "ok",
             "last_ok": st.get("last_ok"),
