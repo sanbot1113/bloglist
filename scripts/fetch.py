@@ -49,6 +49,8 @@ DATA_DIR = os.path.join(ROOT, "data")
 MAX_PER_SOURCE = 20         # 每个源保留最近几篇
 MAX_POSTS = 5000            # 全局条数上限
 KEEP_DAYS = 540             # 只保留近 N 天的文章
+STATIC_POSTS = 15           # 首页静态预渲染条数（与页面每页条数一致）
+SITE_URL = "https://www.bloglist.cn"
 TIMEOUT = 12                # 单次请求超时（秒）
 MAX_ATTEMPTS = 4            # 每个源最多尝试几个 URL，避免死站拖慢整体
 DEFAULT_WORKERS = 12
@@ -411,6 +413,67 @@ def save_json(path, obj):
     os.replace(tmp, path)
 
 
+STATIC_START = "<!-- STATIC_POSTS_START -->"
+STATIC_END = "<!-- STATIC_POSTS_END -->"
+
+
+def esc_html(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def render_static_posts(posts):
+    rows = []
+    for p in posts[:STATIC_POSTS]:
+        pub = p.get("published") or ""
+        label = pub[:10] if pub else "时间未知"
+        rows.append(
+            '    <article class="item">'
+            '<h3><a href="' + esc_html(p.get("url")) + '" target="_blank" rel="noopener noreferrer">' +
+            esc_html(p.get("title")) + '</a></h3>'
+            '<div class="meta"><span class="src">' + esc_html(p.get("source")) + '</span>'
+            '<span class="sep"></span><time datetime="' + esc_html(pub) + '">' +
+            esc_html(label) + '</time></div></article>'
+        )
+    return "\n".join(rows)
+
+
+def update_static_posts(posts):
+    """把首屏文章静态写进 index.html 标记区，便于不执行 JS 的爬虫抓取。"""
+    path = os.path.join(ROOT, "index.html")
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return
+    a = text.find(STATIC_START)
+    b = text.find(STATIC_END)
+    if a < 0 or b <= a:
+        return
+    block = STATIC_START + "\n" + render_static_posts(posts) + "\n    " + STATIC_END
+    new = text[:a] + block + text[b + len(STATIC_END):]
+    if new != text:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(new)
+        log("已更新首页静态文章列表")
+
+
+def write_sitemap(generated_at):
+    lastmod = esc_html((generated_at or iso(now_utc()))[:10])
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '  <url>\n'
+        '    <loc>' + SITE_URL + '/</loc>\n'
+        '    <lastmod>' + lastmod + '</lastmod>\n'
+        '    <changefreq>daily</changefreq>\n'
+        '    <priority>1.0</priority>\n'
+        '  </url>\n'
+        '</urlset>\n'
+    )
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(xml)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=0, help="只抓前 N 个源")
@@ -541,6 +604,10 @@ def main():
     })
     state[".meta"] = {"last_run": iso(now)}
     save_json(os.path.join(DATA_DIR, "state.json"), state)
+
+    if not args.max:
+        update_static_posts(posts)
+        write_sitemap(iso(now))
 
     log("完成：源 %d，成功 %d，失败 %d，文章 %d（新增 %d），耗时 %.1fs" % (
         len(sources), ok_count, len(sources) - ok_count, len(posts), new_count,
