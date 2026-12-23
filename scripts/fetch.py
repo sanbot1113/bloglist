@@ -46,8 +46,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(ROOT, "blogs.csv")
 DATA_DIR = os.path.join(ROOT, "data")
 
-MAX_PER_SOURCE = 5          # 每个源保留最近几篇
-MAX_POSTS = 4000            # 全局条数上限
+MAX_PER_SOURCE = 20         # 每个源保留最近几篇
+MAX_POSTS = 5000            # 全局条数上限
 KEEP_DAYS = 540             # 只保留近 N 天的文章
 TIMEOUT = 12                # 单次请求超时（秒）
 MAX_ATTEMPTS = 4            # 每个源最多尝试几个 URL，避免死站拖慢整体

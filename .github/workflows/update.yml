@@ -2,8 +2,8 @@ name: Update feeds
 
 on:
   schedule:
-    # UTC。0 */6 = 每天 00/06/12/18 UTC，即北京时间 08/14/20/02 点
-    - cron: "0 */6 * * *"
+    # UTC。0 */4 = 每天 00/04/08/12/16/20 UTC，即北京时间 08/12/16/20/00/04 点
+    - cron: "0 */4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
