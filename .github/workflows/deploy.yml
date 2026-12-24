@@ -25,10 +25,16 @@ jobs:
           cp index.html robots.txt sitemap.xml og-image.png public/
           cp data/posts.json data/meta.json data/feeds.json public/data/
 
+      # 认证预检：whoami 会明确显示 token 是否有效、属于哪个账号。
+      # 若此步报错，说明 CLOUDFLARE_API_TOKEN 未配置或 token 无效
+      - name: Verify Cloudflare auth
+        run: npx --yes wrangler@4.177.0 whoami
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      # 直接用 npx 固定版本执行，绕开 wrangler-action 的安装检测
+      # （它可能误用 Runner 镜像里过时的系统 wrangler 3.90.0）
       - name: Deploy Workers
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          # wrangler.jsonc 已声明 assets.directory=./public，
-          # deploy 时会自动上传静态资源
-          command: deploy
+        run: npx --yes wrangler@4.177.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
