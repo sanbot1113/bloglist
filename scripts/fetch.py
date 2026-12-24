@@ -423,7 +423,7 @@ def esc_html(s):
 
 def render_static_posts(posts):
     """输出目录式列表（条目前置日期），与 index.html 里的 JS 渲染保持同一结构。"""
-    rows = []
+    rows = ['    <ul class="toc">']
     for p in posts[:STATIC_POSTS]:
         pub = p.get("published") or ""
         no = pub[:10].replace("-", "/") if len(pub) >= 10 else "—"
@@ -434,6 +434,7 @@ def render_static_posts(posts):
             '<span class="src">%s</span></li>'
             % (esc_html(no), esc_html(p.get("url")), esc_html(p.get("title")), esc_html(p.get("source")))
         )
+    rows.append("    </ul>")
     return "\n".join(rows)
 
 

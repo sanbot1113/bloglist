@@ -137,7 +137,8 @@
   }
 
   /* 目录 */
-  main{padding:6px 0 76px}
+  /* 目录（main 同时带 .wrap，用 main.wrap 提高优先级，避免被 .wrap 的 padding 覆盖） */
+  main.wrap{padding:36px 0 76px}
   ul.toc{list-style:none;margin:0;padding:0}
   .toc-item{display:flex;align-items:flex-end;gap:12px;padding:8px 0}
   .toc-item .no{flex:0 0 6.4em;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -202,6 +203,7 @@
   <section id="list" aria-label="文章目录">
     <div id="list-dynamic">
     <!-- STATIC_POSTS_START -->
+    <ul class="toc">
       <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/" target="_blank" rel="noopener noreferrer">2026 年没读完的书</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
       <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://macin.org/2026/12/23/she-hong-qing-di/" target="_blank" rel="noopener noreferrer">射洪小众文保，别只去青堤洱海</a><span class="dots" aria-hidden="true"></span><span class="src">Macin</span></li>
       <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://luy.li/2026/12/23/sql_performance/" target="_blank" rel="noopener noreferrer">统计查询性能踩坑记</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
@@ -217,6 +219,7 @@
       <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://flowersink.com/blog/blog-detail/138/" target="_blank" rel="noopener noreferrer">2026 年度总结</a><span class="dots" aria-hidden="true"></span><span class="src">花墨</span></li>
       <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://0x8.net/post/wd_my_cloud_rtc_clock_glitch_causing_ipv4_renewal_issues/" target="_blank" rel="noopener noreferrer">Mycloud离线排查与修复实例</a><span class="dots" aria-hidden="true"></span><span class="src">BLACK8</span></li>
       <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://weekly.tw93.fun/posts/295/" target="_blank" rel="noopener noreferrer">第295期 - 年度美食</a><span class="dots" aria-hidden="true"></span><span class="src">潮流周刊</span></li>
+    </ul>
     <!-- STATIC_POSTS_END -->
     </div>
   </section>
@@ -273,12 +276,12 @@
     var list = filtered();
     var shown = list.slice(0, S.shown);
 
-    var html = shown.map(function (p) {
+    var html = '<ul class="toc">' + shown.map(function (p) {
       return '<li class="toc-item"><span class="no">' + dateNo(p.published) + "</span>" +
         '<a class="t" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + "</a>" +
         '<span class="dots" aria-hidden="true"></span>' +
         '<span class="src" title="' + esc(p.source) + '">' + esc(p.source) + "</span></li>";
-    }).join("");
+    }).join("") + "</ul>";
 
     if (!shown.length) {
       html = '<div class="empty"><div class="big">目录里没有这一条</div>换个词再找找，或清空检索框看全部条目。</div>';
