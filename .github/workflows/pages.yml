@@ -15,11 +15,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # 构建与上传放在独立 job，deploy-pages 在另一个 runner 上查询 artifact。
+  # 不要合并回同一 job：upload 刚完成时 deploy 查询列表存在竞态，
+  # 会间歇性报 "No artifacts named github-pages were found"（actions/deploy-pages#451）。
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -38,6 +38,13 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
