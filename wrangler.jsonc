@@ -6,7 +6,8 @@
   "assets": {
     // 部署产物目录，由 .github/workflows/deploy.yml 组装
     "directory": "./public",
-    // public/ 下没有专门的 404 页面时，404 回退到首页（单页站点最合适）
-    "not_found_handling": "single-page-application"
+    // 不存在的路径返回 404 并展示 public/404.html（该页会立即跳回首页），
+    // 避免 single-page-application 把所有不存在文件都伪装成 200 的 index.html
+    "not_found_handling": "404-page"
   }
 }

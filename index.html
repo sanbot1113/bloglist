@@ -63,7 +63,6 @@
     --bg:#f7f5ee; --ink:#24221c; --ink-2:#56503f; --ink-3:#6b6350;
     --line:#e2dbca; --line-strong:#877b64; --rule:#c6bda6;
     --accent:#0f6b58; --accent-soft:#e8efe9;
-    --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Source Serif Pro",Georgia,"Times New Roman","SimSun",serif;
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
@@ -75,7 +74,7 @@
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--bg);color:var(--ink);
-    font:18px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;
+    font-size:18px;line-height:1.75;
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit;text-decoration:none}
@@ -109,7 +108,7 @@
   .submit .arrow{display:inline-block;margin-left:3px;transition:transform .15s}
   .submit:hover{color:var(--accent);border-bottom-color:var(--accent)}
   .submit:hover .arrow{transform:translateX(2px)}
-  h1{margin:0;font-family:var(--serif);font-weight:700;font-size:42px;line-height:1.25;letter-spacing:.03em}
+  h1{margin:0;font-weight:700;font-size:42px;line-height:1.25;letter-spacing:.03em}
   .sub{margin:10px 0 0;font-size:17px;color:var(--ink-2)}
   .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
   .stats span{white-space:nowrap}
@@ -127,7 +126,7 @@
   .search input::placeholder{color:var(--ink-3)}
   .search input:focus{border-bottom-color:var(--accent);width:220px}
   .search input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.5}
-  .search .hint{position:absolute;right:0;top:7px;font:11px/1 ui-monospace,monospace;color:var(--ink-3)}
+  .search .hint{position:absolute;right:0;top:7px;font-size:11px;line-height:1;color:var(--ink-3)}
   @media (max-width:600px){
     .kicker-actions{flex:1 1 100%;justify-content:space-between;gap:14px}
     .search{flex:1 1 auto}
@@ -138,28 +137,28 @@
 
   /* 目录 */
   /* 目录（main 同时带 .wrap，用 main.wrap 提高优先级，避免被 .wrap 的 padding 覆盖） */
-  main.wrap{padding:36px 0 76px}
+  main.wrap{padding:36px 0 24px}
   ul.toc{list-style:none;margin:0;padding:0}
   .toc-item{display:flex;align-items:flex-end;gap:12px;padding:8px 0}
-  .toc-item .no{flex:0 0 6.4em;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .toc-item .t{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ink);word-break:break-word;transition:color .15s}
+  .toc-item .no{flex:0 0 7.6em;font-size:14px;line-height:1.6;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .toc-item .t{font-size:19px;line-height:1.6;color:var(--ink);word-break:break-word;transition:color .15s}
   .toc-item .dots{flex:1 1 auto;min-width:16px;height:0;margin-bottom:9px;border-bottom:1px dotted var(--rule);opacity:.8}
   .toc-item .src{flex:0 0 auto;max-width:38%;margin-bottom:4px;font-size:15px;line-height:1.5;color:var(--ink-2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .toc-item:hover .t{color:var(--accent)}
   .toc-item:hover .dots{opacity:1}
   @media (max-width:600px){
     .toc-item{flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:9px 0}
-    .toc-item .no{flex:0 0 6.4em}
+    .toc-item .no{flex:0 0 7.6em}
     .toc-item .t{flex:1 1 0;min-width:0}
     .toc-item .dots{display:none}
-    .toc-item .src{flex:0 0 100%;min-width:0;max-width:none;margin:0;padding-left:calc(6.4em + 12px);font-size:14px;text-align:left}
+    .toc-item .src{flex:0 0 100%;min-width:0;max-width:none;margin:0;padding-left:calc(7.6em + 12px);font-size:14px;text-align:left}
   }
 
   /* 更多 / 空态 */
   .more{display:block;width:100%;margin:32px 0 0;padding:15px 0;text-align:center;font-size:16px;letter-spacing:.08em;color:var(--ink-2);border-top:1px solid var(--line)}
   .more:hover{color:var(--accent)}
   .empty{padding:76px 0;text-align:center;font-size:17px;color:var(--ink-2)}
-  .empty .big{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .empty .big{font-size:21px;font-weight:700;color:var(--ink);margin-bottom:6px}
   .empty small{color:var(--ink-3);font-size:14px}
 
   /* 版权页 */
@@ -204,21 +203,21 @@
     <div id="list-dynamic">
     <!-- STATIC_POSTS_START -->
     <ul class="toc">
-      <li class="toc-item"><span class="no">2026/12/24</span><a class="t" href="https://luy.li/2026/12/24/ipgeo/" target="_blank" rel="noopener noreferrer">六个免费 IP 库的城市定位实测</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
-      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/" target="_blank" rel="noopener noreferrer">2026 年没读完的书</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
-      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://macin.org/2026/12/23/she-hong-qing-di/" target="_blank" rel="noopener noreferrer">射洪小众文保，别只去青堤洱海</a><span class="dots" aria-hidden="true"></span><span class="src">Macin</span></li>
-      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://luy.li/2026/12/23/sql_performance/" target="_blank" rel="noopener noreferrer">统计查询性能踩坑记</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
-      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://blog.konata.vip/posts/2024-2026-shows-summary/" target="_blank" rel="noopener noreferrer">拖延晚期的 2024～2026 年看剧年终总结</a><span class="dots" aria-hidden="true"></span><span class="src">此方方有限公司</span></li>
-      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://www.kulafan.com/816a508e/" target="_blank" rel="noopener noreferrer">把 Waline 从 Vercel 搬到 Cloudflare</a><span class="dots" aria-hidden="true"></span><span class="src">Kulafan Blog</span></li>
-      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="http://scateu.github.io/2026/12/23/keynote-capture.html" target="_blank" rel="noopener noreferrer">Keynote Capture：把 Keynote 变成全局剪贴板和闪念收集箱</a><span class="dots" aria-hidden="true"></span><span class="src">Scateu Blog - S.B.</span></li>
-      <li class="toc-item"><span class="no">2026/12/22</span><a class="t" href="https://innei.in/notes/224" target="_blank" rel="noopener noreferrer">世界的两半，关于大睡理论</a><span class="dots" aria-hidden="true"></span><span class="src">Innei</span></li>
-      <li class="toc-item"><span class="no">2026/12/22</span><a class="t" href="https://liangmouyin.com/blog/eating-mutton-on-winter-solstice/" target="_blank" rel="noopener noreferrer">冬至吃羊肉</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
-      <li class="toc-item"><span class="no">2026/12/22</span><a class="t" href="https://blog.codingnow.com/2026/12/soluna.html" target="_blank" rel="noopener noreferrer">在 soluna 上的一些工作</a><span class="dots" aria-hidden="true"></span><span class="src">云风的 BLOG</span></li>
-      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://manateelazycat.github.io/2026/12/22/deepseek-maybe-repeat-optimization/" target="_blank" rel="noopener noreferrer">解决 Deepseek 重复输出 Maybe</a><span class="dots" aria-hidden="true"></span><span class="src">Andy Stewart</span></li>
-      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://liangmouyin.com/blog/the-coldest-day-in-shenzhen/" target="_blank" rel="noopener noreferrer">最冷一天</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
-      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://atareao.es/podcast/de-youtube-a-conocimiento-yt-dlp-whisper-ia/" target="_blank" rel="noopener noreferrer">De YouTube a conocimiento, yt-dlp + Whisper + IA</a><span class="dots" aria-hidden="true"></span><span class="src">atareao con Linux</span></li>
-      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://flowersink.com/blog/blog-detail/138/" target="_blank" rel="noopener noreferrer">2026 年度总结</a><span class="dots" aria-hidden="true"></span><span class="src">花墨</span></li>
-      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://0x8.net/post/wd_my_cloud_rtc_clock_glitch_causing_ipv4_renewal_issues/" target="_blank" rel="noopener noreferrer">Mycloud离线排查与修复实例</a><span class="dots" aria-hidden="true"></span><span class="src">BLACK8</span></li>
+      <li class="toc-item"><span class="no">26年12月24日</span><a class="t" href="https://luy.li/2026/12/24/ipgeo/" target="_blank" rel="noopener noreferrer">六个免费 IP 库的城市定位实测</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
+      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/" target="_blank" rel="noopener noreferrer">2026 年没读完的书</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://macin.org/2026/12/23/she-hong-qing-di/" target="_blank" rel="noopener noreferrer">射洪小众文保，别只去青堤洱海</a><span class="dots" aria-hidden="true"></span><span class="src">Macin</span></li>
+      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://luy.li/2026/12/23/sql_performance/" target="_blank" rel="noopener noreferrer">统计查询性能踩坑记</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
+      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://blog.konata.vip/posts/2024-2026-shows-summary/" target="_blank" rel="noopener noreferrer">拖延晚期的 2024～2026 年看剧年终总结</a><span class="dots" aria-hidden="true"></span><span class="src">此方方有限公司</span></li>
+      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://www.kulafan.com/816a508e/" target="_blank" rel="noopener noreferrer">把 Waline 从 Vercel 搬到 Cloudflare</a><span class="dots" aria-hidden="true"></span><span class="src">Kulafan Blog</span></li>
+      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="http://scateu.github.io/2026/12/23/keynote-capture.html" target="_blank" rel="noopener noreferrer">Keynote Capture：把 Keynote 变成全局剪贴板和闪念收集箱</a><span class="dots" aria-hidden="true"></span><span class="src">Scateu Blog - S.B.</span></li>
+      <li class="toc-item"><span class="no">26年12月22日</span><a class="t" href="https://innei.in/notes/224" target="_blank" rel="noopener noreferrer">世界的两半，关于大睡理论</a><span class="dots" aria-hidden="true"></span><span class="src">Innei</span></li>
+      <li class="toc-item"><span class="no">26年12月22日</span><a class="t" href="https://liangmouyin.com/blog/eating-mutton-on-winter-solstice/" target="_blank" rel="noopener noreferrer">冬至吃羊肉</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">26年12月22日</span><a class="t" href="https://blog.codingnow.com/2026/12/soluna.html" target="_blank" rel="noopener noreferrer">在 soluna 上的一些工作</a><span class="dots" aria-hidden="true"></span><span class="src">云风的 BLOG</span></li>
+      <li class="toc-item"><span class="no">26年12月21日</span><a class="t" href="https://manateelazycat.github.io/2026/12/22/deepseek-maybe-repeat-optimization/" target="_blank" rel="noopener noreferrer">解决 Deepseek 重复输出 Maybe</a><span class="dots" aria-hidden="true"></span><span class="src">Andy Stewart</span></li>
+      <li class="toc-item"><span class="no">26年12月21日</span><a class="t" href="https://liangmouyin.com/blog/the-coldest-day-in-shenzhen/" target="_blank" rel="noopener noreferrer">最冷一天</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">26年12月21日</span><a class="t" href="https://atareao.es/podcast/de-youtube-a-conocimiento-yt-dlp-whisper-ia/" target="_blank" rel="noopener noreferrer">De YouTube a conocimiento, yt-dlp + Whisper + IA</a><span class="dots" aria-hidden="true"></span><span class="src">atareao con Linux</span></li>
+      <li class="toc-item"><span class="no">26年12月21日</span><a class="t" href="https://flowersink.com/blog/blog-detail/138/" target="_blank" rel="noopener noreferrer">2026 年度总结</a><span class="dots" aria-hidden="true"></span><span class="src">花墨</span></li>
+      <li class="toc-item"><span class="no">26年12月21日</span><a class="t" href="https://0x8.net/post/wd_my_cloud_rtc_clock_glitch_causing_ipv4_renewal_issues/" target="_blank" rel="noopener noreferrer">Mycloud离线排查与修复实例</a><span class="dots" aria-hidden="true"></span><span class="src">BLACK8</span></li>
     </ul>
     <!-- STATIC_POSTS_END -->
     </div>
@@ -261,7 +260,7 @@
   }
   function dateNo(t) {
     var d = parse(t);
-    return d ? d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) : "—";
+    return d ? (d.getFullYear() % 100) + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日" : "—";
   }
 
   function filtered() {

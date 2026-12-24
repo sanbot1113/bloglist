@@ -22,7 +22,8 @@ jobs:
       - name: Build site
         run: |
           mkdir -p public/data
-          cp index.html robots.txt sitemap.xml og-image.png public/
+          cp index.html 404.html llms.txt robots.txt sitemap.xml og-image.png public/
+          cp -r .well-known public/
           cp data/posts.json data/meta.json data/feeds.json public/data/
 
       # 认证预检：whoami 会明确显示 token 是否有效、属于哪个账号。

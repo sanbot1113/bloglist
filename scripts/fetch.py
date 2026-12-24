@@ -426,7 +426,13 @@ def render_static_posts(posts):
     rows = ['    <ul class="toc">']
     for p in posts[:STATIC_POSTS]:
         pub = p.get("published") or ""
-        no = pub[:10].replace("-", "/") if len(pub) >= 10 else "—"
+        no = "—"
+        if len(pub) >= 10:
+            try:
+                d = datetime.strptime(pub[:10], "%Y-%m-%d")
+                no = "%d年%d月%d日" % (d.year % 100, d.month, d.day)
+            except ValueError:
+                pass
         rows.append(
             '      <li class="toc-item"><span class="no">%s</span>'
             '<a class="t" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'

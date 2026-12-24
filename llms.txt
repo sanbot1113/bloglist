@@ -1,0 +1,21 @@
+# 按文索骥
+
+> 中文独立博客的文章聚合目录：只收录标题、站点与发布时间，点击条目直达原文，不转载正文。
+
+按文索骥是一个面向中文独立博客的导航与文章聚合站。站点收录大量独立博客 RSS/Atom 源，每 4 小时抓取一次，按发布时间倒序展示最新文章，支持按标题或站点名检索。
+
+## 主要入口
+
+- [首页 · 文章目录](https://bloglist.cn/)：按发布时间倒序的文章列表
+- [站点地图](https://bloglist.cn/sitemap.xml)：搜索引擎与爬虫索引入口
+- [数据接口 posts.json](https://bloglist.cn/data/posts.json)：全量文章 JSON（title、url、source、published）
+
+## 使用说明
+
+- 所有条目均外链至原文站点，本站不存储文章正文。
+- 文章按发布时间倒序排列，首页每次展示 15 条，可继续翻阅。
+- 检索仅匹配标题和站点名，不涉及正文内容。
+
+## 收录博客
+
+- 在 [blogs.csv](https://github.com/xtod/blog-feeds/edit/main/blogs.csv) 中增补一行并提交 Pull Request，审核通过后自动抓取。
