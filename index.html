@@ -88,7 +88,6 @@
   @media (max-width:600px){ header.wrap{padding:56px 18px 0} }
   h1{margin:0;font-weight:700;font-size:42px;line-height:1.25;letter-spacing:.03em}
   .sub{margin:10px 0 0;font-size:17px;color:var(--ink-2)}
-  .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 
   /* 目录 */
   /* 目录（main 同时带 .wrap，用 main.wrap 提高优先级，避免被 .wrap 的 padding 覆盖） */
@@ -122,11 +121,7 @@
   footer.wrap{border-top:1px solid var(--line);padding:24px 28px 64px}
   @media (max-width:600px){ footer.wrap{padding:24px 18px 64px} }
   .foot-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin:0;font-size:13.5px;letter-spacing:.04em;color:var(--ink-3)}
-  .foot-line .stats{display:inline-flex;flex-wrap:wrap;gap:0 6px;white-space:normal;color:inherit}
-  .foot-line .stats b{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
-  .foot-line .stats .unit{white-space:nowrap}
-  .foot-line .left{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
-  .foot-line .left .unit{white-space:nowrap}
+  .foot-line .left{white-space:nowrap}
   .foot-line a{color:var(--ink-2)}
   .foot-line a:hover{color:var(--accent)}
   .foot-line time{font-variant-numeric:tabular-nums}
@@ -175,7 +170,7 @@
 
 <footer class="wrap">
   <p class="foot-line">
-    <span class="left"><span class="unit">更新时间 <time id="updated">—</time></span><span id="stats" class="stats"></span></span>
+    <span class="left">更新时间 <time id="updated">—</time></span>
     <span class="right">编者 <a href="https://0x8.net" target="_blank" rel="noopener noreferrer">bbq</a><a class="submit" href="https://github.com/xtod/blog-feeds/edit/main/blogs.csv" target="_blank" rel="noopener noreferrer">提交站点</a></span>
   </p>
 </footer>
@@ -225,15 +220,11 @@
     if (more) more.onclick = function () { S.shown += PAGE; render(); };
   }
 
-  function renderStats() {
-    var m = S.meta;
-    // 左下角只展示更新时间与来源数量，不再显示文章篇数
-    $("#stats").innerHTML = '<span class="unit"><b>' + (m.sources || 0) + "</b> 个源</span>";
-
+  function renderUpdated() {
     var t = $("#updated");
-    var d = parse(m.generated_at);
+    var d = parse(S.meta.generated_at);
     t.textContent = d ? d.toLocaleString("zh-CN", { hour12: false }) : "—";
-    t.title = m.generated_at || "";
+    t.title = S.meta.generated_at || "";
   }
 
   function renderStructuredData(list) {
@@ -263,7 +254,7 @@
       .then(function (res) {
         S.posts = res[0].posts || [];
         S.meta = res[1] || {};
-        renderStats(); render(); renderStructuredData(S.posts);
+        renderUpdated(); render(); renderStructuredData(S.posts);
       })
       .catch(function (e) {
         $("#list-dynamic").innerHTML = '<div class="empty"><div class="big">目录暂不可用</div>' +
