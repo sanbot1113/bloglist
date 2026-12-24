@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # 组装 public/：只放需要公网访问的站点文件，
       # blogs.csv / state.json / scripts 等仓库文件不进产物
