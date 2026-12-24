@@ -102,8 +102,9 @@
   /* 扉页 */
   header{padding:76px 0 0}
   @media (max-width:600px){ header{padding:56px 0 0} }
-  .kicker-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+  .kicker-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 12px}
   .kicker{margin:0;font-size:13px;letter-spacing:.22em;color:var(--ink-3)}
+  .kicker-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .submit{font-size:13px;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:color .15s,border-color .15s}
   .submit .arrow{display:inline-block;margin-left:3px;transition:transform .15s}
   .submit:hover{color:var(--accent);border-bottom-color:var(--accent)}
@@ -114,21 +115,26 @@
   .stats span{white-space:nowrap}
   .stats .sep{color:var(--rule)}
 
-  /* 检索条 */
-  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-  .toolbar .wrap{padding-top:12px;padding-bottom:12px}
-  .search{position:relative;display:block}
-  .search .icon{position:absolute;left:3px;top:14px;width:16px;height:16px;color:var(--ink-3)}
+  /* 检索（收在首行右侧，不占独立工具条） */
+  .search{position:relative;display:flex;align-items:center}
+  .search .icon{width:14px;height:14px;color:var(--ink-3);margin-right:7px;flex:0 0 auto}
   .search input{
-    width:100%;height:46px;appearance:none;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;
-    background:transparent;color:var(--ink);font:inherit;font-size:17px;
-    padding:0 36px 0 28px;outline:none;
-    transition:border-color .15s;
+    width:168px;height:28px;appearance:none;border:0;border-bottom:1px solid var(--line);border-radius:0;
+    background:transparent;color:var(--ink);font:inherit;font-size:14px;
+    padding:0 20px 0 0;outline:none;
+    transition:border-color .15s,width .2s;
   }
   .search input::placeholder{color:var(--ink-3)}
-  .search input:focus{border-bottom-color:var(--accent)}
+  .search input:focus{border-bottom-color:var(--accent);width:220px}
   .search input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.5}
-  .search .hint{position:absolute;right:2px;top:12px;font:12px/1 ui-monospace,monospace;color:var(--ink-3);border:1px solid var(--line);border-radius:3px;padding:4px 6px}
+  .search .hint{position:absolute;right:0;top:7px;font:11px/1 ui-monospace,monospace;color:var(--ink-3)}
+  @media (max-width:600px){
+    .kicker-actions{flex:1 1 100%;justify-content:space-between;gap:14px}
+    .search{flex:1 1 auto}
+    .search input{width:100%;height:34px;font-size:15px}
+    .search input:focus{width:100%}
+    .search .hint{top:11px}
+  }
 
   /* 目录 */
   main{padding:6px 0 76px}
@@ -180,21 +186,18 @@
 <header class="wrap">
   <div class="kicker-row">
     <p class="kicker">文章目录 · Index</p>
-    <a class="submit" href="https://github.com/xtod/blog-feeds/edit/main/blogs.csv" target="_blank" rel="noopener noreferrer">提交站点</span></a>
+    <div class="kicker-actions">
+      <label class="search">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+        <input id="q" type="search" placeholder="检索" aria-label="检索标题或站点" autocomplete="off">
+        <span class="hint" aria-hidden="true">/</span>
+      </label>
+      <a class="submit" href="https://github.com/xtod/blog-feeds/edit/main/blogs.csv" target="_blank" rel="noopener noreferrer">提交站点<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </div>
   <h1>按文索骥</h1>
   <p class="sub">独立博客汇总，发现更多有趣的灵魂</p>
 </header>
-
-<div class="toolbar">
-  <div class="wrap">
-    <label class="search">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
-      <input id="q" type="search" placeholder="关键字搜索" aria-label="关键字搜索" autocomplete="off">
-      <span class="hint" aria-hidden="true">/</span>
-    </label>
-  </div>
-</div>
 
 <main class="wrap">
   <section id="list" aria-label="文章目录">
