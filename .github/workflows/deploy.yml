@@ -1,0 +1,34 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: workers-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 组装 public/：只放需要公网访问的站点文件，
+      # blogs.csv / state.json / scripts 等仓库文件不进产物
+      - name: Build site
+        run: |
+          mkdir -p public/data
+          cp index.html robots.txt sitemap.xml og-image.png public/
+          cp data/posts.json data/meta.json data/feeds.json public/data/
+
+      - name: Deploy Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # wrangler.jsonc 已声明 assets.directory=./public，
+          # deploy 时会自动上传静态资源
+          command: deploy
