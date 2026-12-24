@@ -110,7 +110,6 @@
   .submit:hover .arrow{transform:translateX(2px)}
   h1{margin:0;font-family:var(--serif);font-weight:700;font-size:42px;line-height:1.25;letter-spacing:.03em}
   .sub{margin:10px 0 0;font-size:17px;color:var(--ink-2)}
-  .head-rule{height:5px;margin-top:28px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
   .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
   .stats span{white-space:nowrap}
   .stats .sep{color:var(--rule)}
@@ -185,7 +184,6 @@
   </div>
   <h1>按文索骥</h1>
   <p class="sub">独立博客汇总，发现更多有趣的灵魂</p>
-  <div class="head-rule" aria-hidden="true"></div>
 </header>
 
 <div class="toolbar">
@@ -224,7 +222,7 @@
 
 <footer class="wrap">
   <p class="foot-line">
-    <span class="left">数据更新于 <time id="updated">—</time><span id="stats" class="stats"></span></span>
+    <span class="left">更新时间 <time id="updated">—</time><span id="stats" class="stats"></span></span>
     <span>编者 <a href="https://0x8.net" target="_blank" rel="noopener noreferrer">bbq</a></span>
   </p>
 </footer>
@@ -297,8 +295,7 @@
       "<b>" + (m.sources || 0) + "</b> 个源",
       "<b>" + (m.posts || S.posts.length) + "</b> 篇文章"
     ];
-    if (m.fail) stats.push("<b>" + m.fail + "</b> 个源异常");
-    // 紧随“数据更新于”时间之后，同一行左侧展示
+    // 紧随“更新时间”之后，同一行左侧展示
     $("#stats").innerHTML = stats.map(function (s) {
       return '<i class="sep">·</i> ' + s;
     }).join("");
