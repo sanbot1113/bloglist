@@ -7,7 +7,7 @@
 <meta name="description" content="独立博客汇总，发现更多有趣的灵魂！">
 <meta name="keywords" content="按文索骥,独立博客,RSS,博客聚合,中文博客,博客订阅,文章汇总">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#1f5fd6">
+<meta name="theme-color" content="#f7f5ee">
 <script>
 /* 首帧前确定主题，避免闪烁；偏好：auto（默认）/light/dark */
 (function () {
@@ -25,7 +25,7 @@
     var t = resolve(pref());
     d.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (m) m.setAttribute("content", t === "dark" ? "#0b1120" : "#1f5fd6");
+    if (m) m.setAttribute("content", t === "dark" ? "#131311" : "#f7f5ee");
     return t;
   }
   apply();
@@ -56,206 +56,182 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"按文索骥","url":"https://www.bloglist.cn/","inLanguage":"zh-CN","description":"独立博客汇总，发现更多有趣的灵魂！"}
 </script>
 <script type="application/ld+json" id="ld-posts"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5fd6'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%23fff'/%3E%3Cpath d='M16 13c4 0 7 3 7 7M16 17c2 0 3 1.4 3 3' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b58'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='%23f7f5ee' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#f6faff; --bg-grad-1:#eef6ff; --panel:#ffffff; --ink:#16233a; --ink-2:#475872; --ink-3:#5c6d87;
-    --line:#d5e1f2; --line-strong:#7089ab; --brand:#1f5fd6; --brand-soft:#e8f0fe; --brand-ink:#1746b8;
-    --ok:#0f7a4d; --bad:#c12b2b;
-    --radius:14px;
-    --shadow:0 1px 2px rgba(23,70,184,.06), 0 8px 24px rgba(23,70,184,.06);
-    --input-bg:#ffffff; --seg-bg:#e3ecfb; --on-bg:#ffffff; --kbd-bg:#fbfdff;
-    --toolbar-bg:rgba(246,250,255,.94); --hover-bg:#ffffff;
-    --sk-1:#e8f0fe; --sk-2:#f7fbff; --focus-ring:rgba(31,95,214,.18);
+    --bg:#f7f5ee; --ink:#24221c; --ink-2:#56503f; --ink-3:#6b6350;
+    --line:#e2dbca; --line-strong:#877b64; --rule:#c6bda6;
+    --accent:#0f6b58; --accent-soft:#e8efe9;
+    --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Source Serif Pro",Georgia,"Times New Roman","SimSun",serif;
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#0e1524; --bg-grad-1:#0b1120; --panel:#141d31; --ink:#dce6f5; --ink-2:#9fb0c8; --ink-3:#7e90aa;
-    --line:#243149; --line-strong:#3a4b66; --brand:#5b8dff; --brand-soft:#1a2a4a; --brand-ink:#8db1ff;
-    --ok:#3ecf8e; --bad:#ff7b7b;
-    --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
-    --input-bg:#101a2c; --seg-bg:#1a2740; --on-bg:#233154; --kbd-bg:#0e1524;
-    --toolbar-bg:rgba(14,21,36,.92); --hover-bg:#141d31;
-    --sk-1:#1a2438; --sk-2:#121a2b; --focus-ring:rgba(91,141,255,.28);
+    --bg:#131311; --ink:#e7e2d6; --ink-2:#ada596; --ink-3:#978e7d;
+    --line:#2c2b26; --line-strong:#837966; --rule:#403e35;
+    --accent:#78c6ad; --accent-soft:#1d2a26;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
   body{
-    background:linear-gradient(180deg,var(--bg-grad-1) 0,var(--bg) 260px,var(--bg) 100%);
-    color:var(--ink);
-    font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;
-    letter-spacing:.01em;
+    margin:0;background:var(--bg);color:var(--ink);
+    font:18px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
   }
   a{color:inherit;text-decoration:none}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  @media (max-width:600px){ .wrap{padding:0 18px} }
 
-  /* 主题切换按钮 */
+  /* 主题切换 */
   .theme-btn{
-    position:fixed;top:20px;right:20px;z-index:30;
-    width:42px;height:42px;border-radius:12px;
-    border:1px solid var(--line);background:var(--panel);color:var(--ink-2);
-    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+    position:fixed;top:18px;right:18px;z-index:30;
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:var(--bg);color:var(--ink-3);
+    display:flex;align-items:center;justify-content:center;
     transition:color .15s,border-color .15s;
   }
-  @media (max-width:600px){ .theme-btn{top:14px;right:14px} }
-  .theme-btn:hover{color:var(--brand-ink);border-color:var(--line-strong)}
-  .theme-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-  .theme-btn svg{width:19px;height:19px;display:none}
+  .theme-btn:hover{color:var(--accent);border-color:var(--rule)}
+  .theme-btn svg{width:15px;height:15px;display:none}
   .theme-btn[data-mode="auto"] .i-auto{display:block}
   .theme-btn[data-mode="light"] .i-sun{display:block}
   .theme-btn[data-mode="dark"] .i-moon{display:block}
+  @media (max-width:600px){ .theme-btn{top:14px;right:14px;width:30px;height:30px} }
 
-  /* 头部 */
-  header{padding:80px 0 24px}
-  @media (max-width:600px){ header{padding:56px 0 20px} }
-  h1{font-size:30px;line-height:1.3;margin:0;letter-spacing:0;font-weight:700}
-  .sub{color:var(--ink-2);font-size:16px;margin-top:10px}
-  .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;color:var(--ink-2);font-size:14px}
-  .stats b{color:var(--ink);font-weight:700}
-  .stats .num{font-variant-numeric:tabular-nums}
+  /* 扉页 */
+  header{padding:76px 0 0}
+  @media (max-width:600px){ header{padding:56px 0 0} }
+  .kicker-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+  .kicker{margin:0;font-size:13px;letter-spacing:.22em;color:var(--ink-3)}
+  .submit{font-size:13px;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:color .15s,border-color .15s}
+  .submit .arrow{display:inline-block;margin-left:3px;transition:transform .15s}
+  .submit:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .submit:hover .arrow{transform:translateX(2px)}
+  h1{margin:0;font-family:var(--serif);font-weight:700;font-size:42px;line-height:1.25;letter-spacing:.03em}
+  .sub{margin:10px 0 0;font-size:17px;color:var(--ink-2)}
+  .head-rule{height:5px;margin-top:28px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .stats{display:flex;flex-wrap:wrap;gap:5px 12px;margin:14px 0 0;font-size:15px;color:var(--ink-3);letter-spacing:.02em}
+  .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .stats span{white-space:nowrap}
+  .stats .sep{color:var(--rule)}
 
-  /* 工具条 */
-  .toolbar{
-    position:sticky;top:0;z-index:20;margin-top:14px;
-    background:var(--toolbar-bg);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);padding:12px 0;
-  }
-  .toolbar-inner{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .search{position:relative;flex:1 1 280px;min-width:220px}
+  /* 检索条 */
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .toolbar .wrap{padding-top:12px;padding-bottom:12px}
+  .search{position:relative;display:block}
+  .search .icon{position:absolute;left:3px;top:14px;width:16px;height:16px;color:var(--ink-3)}
   .search input{
-    width:100%;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--input-bg);
-    padding:0 42px 0 40px;font-size:16px;color:var(--ink);outline:none;
-    transition:border-color .15s, box-shadow .15s;
+    width:100%;height:46px;appearance:none;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;
+    background:transparent;color:var(--ink);font:inherit;font-size:17px;
+    padding:0 36px 0 28px;outline:none;
+    transition:border-color .15s;
   }
   .search input::placeholder{color:var(--ink-3)}
-  .search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--focus-ring)}
-  .search .icon{position:absolute;left:13px;top:13px;width:18px;height:18px;color:var(--ink-3)}
-  .search kbd{
-    position:absolute;right:11px;top:12px;font:13px/1 ui-monospace,monospace;color:var(--ink-3);
-    border:1px solid var(--line-strong);border-radius:6px;padding:5px 7px;background:var(--kbd-bg);
+  .search input:focus{border-bottom-color:var(--accent)}
+  .search input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.5}
+  .search .hint{position:absolute;right:2px;top:12px;font:12px/1 ui-monospace,monospace;color:var(--ink-3);border:1px solid var(--line);border-radius:3px;padding:4px 6px}
+
+  /* 目录 */
+  main{padding:6px 0 76px}
+  ul.toc{list-style:none;margin:0;padding:0}
+  .toc-item{display:flex;align-items:flex-end;gap:12px;padding:8px 0}
+  .toc-item .no{flex:0 0 6.4em;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .toc-item .t{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ink);word-break:break-word;transition:color .15s}
+  .toc-item .dots{flex:1 1 auto;min-width:16px;height:0;margin-bottom:9px;border-bottom:1px dotted var(--rule);opacity:.8}
+  .toc-item .src{flex:0 0 auto;max-width:38%;margin-bottom:4px;font-size:15px;line-height:1.5;color:var(--ink-2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toc-item:hover .t{color:var(--accent)}
+  .toc-item:hover .dots{opacity:1}
+  @media (max-width:600px){
+    .toc-item{flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:9px 0}
+    .toc-item .no{flex:0 0 6.4em}
+    .toc-item .t{flex:1 1 0;min-width:0}
+    .toc-item .dots{display:none}
+    .toc-item .src{flex:0 0 100%;min-width:0;max-width:none;margin:0;padding-left:calc(6.4em + 12px);font-size:14px;text-align:left}
   }
-  .seg{display:flex;background:var(--seg-bg);border-radius:11px;padding:3px;gap:2px}
-  .seg button{padding:8px 14px;border-radius:9px;font-size:14px;color:var(--ink-2);white-space:nowrap}
-  .seg button:hover{color:var(--ink)}
-  .seg button.on{background:var(--on-bg);color:var(--brand-ink);font-weight:700;box-shadow:0 1px 3px rgba(23,70,184,.14)}
 
-  /* 布局 */
-  main{display:grid;grid-template-columns:1fr 280px;gap:28px;padding:22px 0 60px;align-items:start}
-  @media (max-width:900px){ main{grid-template-columns:1fr;gap:18px} }
+  /* 更多 / 空态 */
+  .more{display:block;width:100%;margin:32px 0 0;padding:15px 0;text-align:center;font-size:16px;letter-spacing:.08em;color:var(--ink-2);border-top:1px solid var(--line)}
+  .more:hover{color:var(--accent)}
+  .empty{padding:76px 0;text-align:center;font-size:17px;color:var(--ink-2)}
+  .empty .big{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .empty small{color:var(--ink-3);font-size:14px}
 
-  /* 列表 */
-  .item{
-    padding:14px 16px;border-radius:12px;
-    border:1px solid transparent;transition:background .15s,border-color .15s;
-  }
-  .item:hover{background:var(--hover-bg);border-color:var(--line);box-shadow:var(--shadow)}
-  .item h3{margin:0;font-size:17px;line-height:1.6;font-weight:600}
-  .item h3 a{display:inline;background-image:linear-gradient(var(--brand),var(--brand));background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .2s}
-  .item:hover h3 a{background-size:100% 2px;color:var(--brand-ink)}
-  .meta{margin-top:6px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:14px;color:var(--ink-3)}
-  .src{color:var(--brand-ink);font-weight:600}
-  .meta .sep{width:3px;height:3px;border-radius:50%;background:var(--ink-3);opacity:.7}
-  .meta time{font-variant-numeric:tabular-nums}
-  .more{display:block;width:100%;margin:24px 0 0;padding:14px;border:1px dashed var(--line-strong);border-radius:12px;color:var(--brand-ink);font-size:15px;font-weight:600;background:var(--hover-bg)}
-  .more:hover{background:var(--brand-soft);border-color:var(--brand)}
-
-  /* 侧栏 */
-  aside{position:sticky;top:86px;display:flex;flex-direction:column;gap:14px}
-  @media (max-width:900px){ aside{position:static} }
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 10px;box-shadow:var(--shadow)}
-  .card h2{font-size:17px;margin:0 0 10px;color:var(--ink);font-weight:700}
-  .hint{font-size:16px;color:var(--ink-2);line-height:1.8;padding:0 2px 6px}
-  .hint code{background:var(--brand-soft);color:var(--ink);border-radius:4px;padding:1px 5px;font-size:15px}
-  .hint a{color:var(--brand-ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-  .hint a:hover{color:var(--brand)}
-  .hint a code{background:none;padding:0;color:inherit;font-size:inherit}
-
-  /* 状态 */
-  .empty{text-align:center;padding:60px 20px;color:var(--ink-2);font-size:16px}
-  .empty .big{font-size:19px;color:var(--ink);font-weight:700;margin-bottom:8px}
-  .skeleton{padding:10px 0}
-  .sk{height:60px;border-radius:12px;background:linear-gradient(90deg,var(--sk-1) 25%,var(--sk-2) 37%,var(--sk-1) 63%);background-size:400% 100%;animation:sh 1.4s infinite;margin-bottom:10px}
-  @keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
-
-  footer{border-top:1px solid var(--line);padding:20px 0 46px;color:var(--ink-3);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
-  footer a{color:var(--brand-ink);font-weight:600}
-  footer a:hover{text-decoration:underline}
-
-  /* 键盘焦点可见（WCAG 2.4.7） */
-  .seg button:focus-visible,.more:focus-visible,.item h3 a:focus-visible,.search input:focus-visible,.hint a:focus-visible,footer a:focus-visible{
-    outline:2px solid var(--brand);outline-offset:2px;
-  }
+  /* 版权页 */
+  footer{border-top:1px solid var(--line);padding:24px 0 64px}
+  .colophon{margin:0 0 18px;font-size:15px;line-height:1.9;color:var(--ink-2)}
+  .colophon a{color:var(--accent);border-bottom:1px solid var(--line-strong)}
+  .colophon a:hover{border-bottom-color:var(--accent)}
+  .foot-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin:0;font-size:13.5px;letter-spacing:.04em;color:var(--ink-3)}
+  .foot-line a{color:var(--ink-2)}
+  .foot-line a:hover{color:var(--accent)}
+  .foot-line time{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 
 <button id="themeToggle" class="theme-btn" data-mode="auto" aria-label="切换明暗主题" title="当前：自动（跟随系统）">
-  <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"></path><path d="M20 14a8 8 0 0 1-10-10 8 8 0 1 0 10 10z" fill="currentColor" stroke="none" opacity="0.35"></path></svg>
-  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"></path></svg>
-  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+  <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 3v2.2M12 18.8V21M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M3 12h2.2M18.8 12H21M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 3v2.2M12 18.8V21M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M3 12h2.2M18.8 12H21M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
 </button>
 
 <header class="wrap">
+  <div class="kicker-row">
+    <p class="kicker">文章目录 · Index</p>
+    <a class="submit" href="https://github.com/xtod/blog-feeds/edit/main/blogs.csv" target="_blank" rel="noopener noreferrer">提交博客<span class="arrow" aria-hidden="true">→</span></a>
+  </div>
   <h1>按文索骥</h1>
-  <p class="sub">独立博客汇总，发现更多有趣的灵魂！</p>
-  <div class="stats" id="stats"></div>
+  <p class="sub">独立博客汇总，发现更多有趣的灵魂</p>
+  <div class="head-rule" aria-hidden="true"></div>
+  <p class="stats" id="stats"></p>
 </header>
 
 <div class="toolbar">
-  <div class="wrap toolbar-inner">
+  <div class="wrap">
     <label class="search">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-      <input id="q" type="search" placeholder="搜索标题或站点" aria-label="搜索标题或站点" autocomplete="off">
-      <kbd>/</kbd>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+      <input id="q" type="search" placeholder="检索标题或站点" aria-label="检索标题或站点" autocomplete="off">
+      <span class="hint" aria-hidden="true">/</span>
     </label>
   </div>
 </div>
 
 <main class="wrap">
-  <section id="list" aria-label="最新文章列表">
+  <section id="list" aria-label="文章目录">
     <div id="list-dynamic">
     <!-- STATIC_POSTS_START -->
-    <article class="item"><h3><a href="https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/" target="_blank" rel="noopener noreferrer">2026 年没读完的书</a></h3><div class="meta"><span class="src">梁三川</span><span class="sep"></span><time datetime="2026-12-23T13:00:00Z">2026-12-23</time></div></article>
-    <article class="item"><h3><a href="https://macin.org/2026/12/23/she-hong-qing-di/" target="_blank" rel="noopener noreferrer">射洪小众文保，别只去青堤洱海</a></h3><div class="meta"><span class="src">Macin</span><span class="sep"></span><time datetime="2026-12-23T10:03:33Z">2026-12-23</time></div></article>
-    <article class="item"><h3><a href="https://luy.li/2026/12/23/sql_performance/" target="_blank" rel="noopener noreferrer">统计查询性能踩坑记</a></h3><div class="meta"><span class="src">I am LAZY bones?</span><span class="sep"></span><time datetime="2026-12-23T07:57:33Z">2026-12-23</time></div></article>
-    <article class="item"><h3><a href="https://blog.konata.vip/posts/2024-2026-shows-summary/" target="_blank" rel="noopener noreferrer">拖延晚期的 2024～2026 年看剧年终总结</a></h3><div class="meta"><span class="src">此方方有限公司</span><span class="sep"></span><time datetime="2026-12-23T00:00:00Z">2026-12-23</time></div></article>
-    <article class="item"><h3><a href="https://www.kulafan.com/816a508e/" target="_blank" rel="noopener noreferrer">把 Waline 从 Vercel 搬到 Cloudflare</a></h3><div class="meta"><span class="src">Kulafan Blog</span><span class="sep"></span><time datetime="2026-12-23T00:00:00Z">2026-12-23</time></div></article>
-    <article class="item"><h3><a href="http://scateu.github.io/2026/12/23/keynote-capture.html" target="_blank" rel="noopener noreferrer">Keynote Capture：把 Keynote 变成全局剪贴板和闪念收集箱</a></h3><div class="meta"><span class="src">Scateu Blog - S.B.</span><span class="sep"></span><time datetime="2026-12-23T00:00:00Z">2026-12-23</time></div></article>
-    <article class="item"><h3><a href="https://innei.in/notes/224" target="_blank" rel="noopener noreferrer">世界的两半，关于大睡理论</a></h3><div class="meta"><span class="src">Innei</span><span class="sep"></span><time datetime="2026-12-22T19:37:12Z">2026-12-22</time></div></article>
-    <article class="item"><h3><a href="https://liangmouyin.com/blog/eating-mutton-on-winter-solstice/" target="_blank" rel="noopener noreferrer">冬至吃羊肉</a></h3><div class="meta"><span class="src">梁三川</span><span class="sep"></span><time datetime="2026-12-22T13:00:00Z">2026-12-22</time></div></article>
-    <article class="item"><h3><a href="https://blog.codingnow.com/2026/12/soluna.html" target="_blank" rel="noopener noreferrer">在 soluna 上的一些工作</a></h3><div class="meta"><span class="src">云风的 BLOG</span><span class="sep"></span><time datetime="2026-12-22T09:17:15Z">2026-12-22</time></div></article>
-    <article class="item"><h3><a href="https://manateelazycat.github.io/2026/12/22/deepseek-maybe-repeat-optimization/" target="_blank" rel="noopener noreferrer">解决 Deepseek 重复输出 Maybe</a></h3><div class="meta"><span class="src">Andy Stewart</span><span class="sep"></span><time datetime="2026-12-21T16:00:00Z">2026-12-21</time></div></article>
-    <article class="item"><h3><a href="https://liangmouyin.com/blog/the-coldest-day-in-shenzhen/" target="_blank" rel="noopener noreferrer">最冷一天</a></h3><div class="meta"><span class="src">梁三川</span><span class="sep"></span><time datetime="2026-12-21T13:00:00Z">2026-12-21</time></div></article>
-    <article class="item"><h3><a href="https://atareao.es/podcast/de-youtube-a-conocimiento-yt-dlp-whisper-ia/" target="_blank" rel="noopener noreferrer">De YouTube a conocimiento, yt-dlp + Whisper + IA</a></h3><div class="meta"><span class="src">atareao con Linux</span><span class="sep"></span><time datetime="2026-12-21T09:00:00Z">2026-12-21</time></div></article>
-    <article class="item"><h3><a href="https://flowersink.com/blog/blog-detail/138/" target="_blank" rel="noopener noreferrer">2026 年度总结</a></h3><div class="meta"><span class="src">花墨</span><span class="sep"></span><time datetime="2026-12-21T06:02:19Z">2026-12-21</time></div></article>
-    <article class="item"><h3><a href="https://0x8.net/post/wd_my_cloud_rtc_clock_glitch_causing_ipv4_renewal_issues/" target="_blank" rel="noopener noreferrer">Mycloud离线排查与修复实例</a></h3><div class="meta"><span class="src">BLACK8</span><span class="sep"></span><time datetime="2026-12-21T03:12:23Z">2026-12-21</time></div></article>
-    <article class="item"><h3><a href="https://weekly.tw93.fun/posts/295/" target="_blank" rel="noopener noreferrer">第295期 - 年度美食</a></h3><div class="meta"><span class="src">潮流周刊</span><span class="sep"></span><time datetime="2026-12-21T00:00:00Z">2026-12-21</time></div></article>
+      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/" target="_blank" rel="noopener noreferrer">2026 年没读完的书</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://macin.org/2026/12/23/she-hong-qing-di/" target="_blank" rel="noopener noreferrer">射洪小众文保，别只去青堤洱海</a><span class="dots" aria-hidden="true"></span><span class="src">Macin</span></li>
+      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://luy.li/2026/12/23/sql_performance/" target="_blank" rel="noopener noreferrer">统计查询性能踩坑记</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
+      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://blog.konata.vip/posts/2024-2026-shows-summary/" target="_blank" rel="noopener noreferrer">拖延晚期的 2024～2026 年看剧年终总结</a><span class="dots" aria-hidden="true"></span><span class="src">此方方有限公司</span></li>
+      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="https://www.kulafan.com/816a508e/" target="_blank" rel="noopener noreferrer">把 Waline 从 Vercel 搬到 Cloudflare</a><span class="dots" aria-hidden="true"></span><span class="src">Kulafan Blog</span></li>
+      <li class="toc-item"><span class="no">2026/12/23</span><a class="t" href="http://scateu.github.io/2026/12/23/keynote-capture.html" target="_blank" rel="noopener noreferrer">Keynote Capture：把 Keynote 变成全局剪贴板和闪念收集箱</a><span class="dots" aria-hidden="true"></span><span class="src">Scateu Blog - S.B.</span></li>
+      <li class="toc-item"><span class="no">2026/12/22</span><a class="t" href="https://innei.in/notes/224" target="_blank" rel="noopener noreferrer">世界的两半，关于大睡理论</a><span class="dots" aria-hidden="true"></span><span class="src">Innei</span></li>
+      <li class="toc-item"><span class="no">2026/12/22</span><a class="t" href="https://liangmouyin.com/blog/eating-mutton-on-winter-solstice/" target="_blank" rel="noopener noreferrer">冬至吃羊肉</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">2026/12/22</span><a class="t" href="https://blog.codingnow.com/2026/12/soluna.html" target="_blank" rel="noopener noreferrer">在 soluna 上的一些工作</a><span class="dots" aria-hidden="true"></span><span class="src">云风的 BLOG</span></li>
+      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://manateelazycat.github.io/2026/12/22/deepseek-maybe-repeat-optimization/" target="_blank" rel="noopener noreferrer">解决 Deepseek 重复输出 Maybe</a><span class="dots" aria-hidden="true"></span><span class="src">Andy Stewart</span></li>
+      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://liangmouyin.com/blog/the-coldest-day-in-shenzhen/" target="_blank" rel="noopener noreferrer">最冷一天</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://atareao.es/podcast/de-youtube-a-conocimiento-yt-dlp-whisper-ia/" target="_blank" rel="noopener noreferrer">De YouTube a conocimiento, yt-dlp + Whisper + IA</a><span class="dots" aria-hidden="true"></span><span class="src">atareao con Linux</span></li>
+      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://flowersink.com/blog/blog-detail/138/" target="_blank" rel="noopener noreferrer">2026 年度总结</a><span class="dots" aria-hidden="true"></span><span class="src">花墨</span></li>
+      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://0x8.net/post/wd_my_cloud_rtc_clock_glitch_causing_ipv4_renewal_issues/" target="_blank" rel="noopener noreferrer">Mycloud离线排查与修复实例</a><span class="dots" aria-hidden="true"></span><span class="src">BLACK8</span></li>
+      <li class="toc-item"><span class="no">2026/12/21</span><a class="t" href="https://weekly.tw93.fun/posts/295/" target="_blank" rel="noopener noreferrer">第295期 - 年度美食</a><span class="dots" aria-hidden="true"></span><span class="src">潮流周刊</span></li>
     <!-- STATIC_POSTS_END -->
     </div>
   </section>
-  <aside aria-label="站点说明">
-    <div class="card">
-      <h2>说明</h2>
-      <div class="hint">
-        需要增加博客请编辑
-        <a href="https://github.com/xtod/blog-feeds/edit/main/blogs.csv" target="_blank" rel="noopener noreferrer"><strong>blogs.csv</strong></a>
-        并提交审核。
-      </div>
-    </div>
-  </aside>
 </main>
 
 <footer class="wrap">
-  <span>数据更新于 <time id="updated">—</time></span>
-  <span>作者：<a href="https://0x8.net" target="_blank" rel="noopener noreferrer">bbq</a></span>
+  <p class="foot-line">
+    <span>数据更新于 <time id="updated">—</time></span>
+    <span>编者 <a href="https://0x8.net" target="_blank" rel="noopener noreferrer">bbq</a></span>
+  </p>
 </footer>
 
 <script>
 (function () {
   var PAGE = 15;
-  var S = { posts: [], meta: {}, q: "", days: 0, shown: PAGE };
+  var S = { posts: [], meta: {}, q: "", shown: PAGE };
   var $ = function (s) { return document.querySelector(s); };
 
   function esc(s) {
@@ -279,57 +255,54 @@
   function fmtDate(d, withYear) {
     return (withYear ? d.getFullYear() + "-" : "") + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
+  function dateNo(t) {
+    var d = parse(t);
+    return d ? d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) : "—";
+  }
+
   function filtered() {
     var q = S.q.trim().toLowerCase();
-    var now = Date.now(), cutoff = S.days ? now - S.days * 86400000 : 0;
+    if (!q) return S.posts;
     return S.posts.filter(function (p) {
-      if (cutoff) {
-        var d = parse(p.published);
-        if (!d || d.getTime() < cutoff) return false;
-      }
-      if (q) {
-        var hay = (p.title + " " + p.source).toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
-      }
-      return true;
+      return (p.title + " " + p.source).toLowerCase().indexOf(q) > -1;
     });
   }
 
   function render() {
     var list = filtered();
     var shown = list.slice(0, S.shown);
+
     var html = shown.map(function (p) {
-      return '<article class="item">' +
-        '<h3><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + "</a></h3>" +
-        '<div class="meta"><span class="src">' + esc(p.source) + "</span>" +
-        '<span class="sep"></span><time datetime="' + esc(p.published || "") + '" title="' +
-        esc(p.published || "") + '">' + esc(p.published ? rel(p.published) : "时间未知") + "</time>" +
-        "</div></article>";
-    });
+      return '<li class="toc-item"><span class="no">' + dateNo(p.published) + "</span>" +
+        '<a class="t" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + "</a>" +
+        '<span class="dots" aria-hidden="true"></span>' +
+        '<span class="src" title="' + esc(p.source) + '">' + esc(p.source) + "</span></li>";
+    }).join("");
 
     if (!shown.length) {
-      html = ['<div class="empty"><div class="big">没有匹配的文章</div>换个关键词，或把时间范围放宽一点。</div>'];
+      html = '<div class="empty"><div class="big">目录里没有这一条</div>换个词再找找，或清空检索框看全部条目。</div>';
     } else if (list.length > shown.length) {
-      html.push('<button class="more" id="more">还有 ' + (list.length - shown.length) + " 篇，加载更多</button>");
+      html += '<button class="more" id="more">继续翻阅 · 余 ' + (list.length - shown.length) + " 篇</button>";
     }
-    $("#list-dynamic").innerHTML = html.join("");
+    $("#list-dynamic").innerHTML = html;
 
     var more = $("#more");
     if (more) more.onclick = function () { S.shown += PAGE; render(); };
-
-    Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (b) {
-      b.classList.toggle("on", Number(b.dataset.days) === S.days);
-    });
   }
 
   function renderStats() {
-    var m = S.meta, ok = m.ok || 0, bad = m.fail || 0;
-    $("#stats").innerHTML =
-      '<span><b class="num">' + (m.sources || 0) + "</b> 个源</span>" +
-      '<span><b class="num">' + (m.posts || S.posts.length) + "</b> 篇文章</span>" +
-      '<span><b class="num" style="color:var(--ok)">' + ok + "</b> 正常</span>" +
-      (bad ? '<span><b class="num" style="color:var(--bad)">' + bad + "</b> 失败</span>" : "") +
-      '<span>更新于 <b>' + esc(rel(m.generated_at)) + "</b></span>";
+    var m = S.meta;
+    var stats = [
+      "<b>" + (m.sources || 0) + "</b> 个源",
+      "<b>" + (m.posts || S.posts.length) + "</b> 篇文章",
+      "更新于 <b>" + esc(rel(m.generated_at)) + "</b>"
+    ];
+    if (m.fail) stats.push("<b>" + m.fail + "</b> 个源异常");
+    var parts = stats.map(function (s, i) {
+      return i ? '<span><i class="sep">·</i> ' + s + "</span>" : "<span>" + s + "</span>";
+    });
+    $("#stats").innerHTML = parts.join("");
+
     var t = $("#updated");
     var d = parse(m.generated_at);
     t.textContent = d ? d.toLocaleString("zh-CN", { hour12: false }) : "—";
@@ -340,20 +313,14 @@
     var el = document.getElementById("ld-posts");
     if (!el) return;
     var items = list.slice(0, 50).map(function (p, i) {
-      var item = {
-        "@type": "Article",
-        "headline": p.title,
-        "url": p.url,
-        "publisher": { "@type": "Organization", "name": p.source }
-      };
+      var item = { "@type": "Article", "headline": p.title, "url": p.url,
+        "publisher": { "@type": "Organization", "name": p.source } };
       if (p.published) item.datePublished = p.published;
       return { "@type": "ListItem", "position": i + 1, "item": item };
     });
     el.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "按文索骥最新文章",
-      "itemListElement": items
+      "@context": "https://schema.org", "@type": "ItemList",
+      "name": "按文索骥最新文章", "itemListElement": items
     }).replace(/</g, "\\u003c");
   }
 
@@ -372,8 +339,8 @@
         renderStats(); render(); renderStructuredData(S.posts);
       })
       .catch(function (e) {
-        $("#list-dynamic").innerHTML = '<div class="empty"><div class="big">数据加载失败</div>' +
-          "请通过 HTTP 访问页面（直接双击打开 HTML 无法读取 JSON）。<br><small>" + esc(e.message) + "</small></div>";
+        $("#list-dynamic").innerHTML = '<div class="empty"><div class="big">目录暂不可用</div>' +
+          "请通过 HTTP 访问（直接双击打开 HTML 读不到数据）。<br><small>" + esc(e.message) + "</small></div>";
       });
   }
 
@@ -383,26 +350,16 @@
     var v = e.target.value;
     timer = setTimeout(function () { S.q = v; S.shown = PAGE; render(); }, 120);
   });
-  $("#range").addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-days]"); if (!b) return;
-    S.days = Number(b.dataset.days); S.shown = PAGE; render();
-  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
     if (e.key === "Escape" && document.activeElement === $("#q")) { $("#q").blur(); }
   });
-  var repo = $("#repo");
-  if (repo) repo.href = "https://github.com/xtod/blog-feeds";
 
   var themeBtn = $("#themeToggle");
   if (themeBtn) {
     var MODE_NAME = { auto: "自动（跟随系统）", light: "浅色", dark: "深色" };
-    var SYNC_KEY = "theme";
     var NEXT = { auto: "light", light: "dark", dark: "auto" };
-
-    function curPref() {
-      return window.__theme ? window.__theme.pref() : "auto";
-    }
+    function curPref() { return window.__theme ? window.__theme.pref() : "auto"; }
     function paintBtn() {
       var p = curPref();
       themeBtn.setAttribute("data-mode", p);
@@ -411,7 +368,7 @@
     }
     themeBtn.addEventListener("click", function () {
       var next = NEXT[curPref()] || "auto";
-      try { localStorage.setItem(SYNC_KEY, next); } catch (e) {}
+      try { localStorage.setItem("theme", next); } catch (e) {}
       if (window.__theme) window.__theme.apply();
       paintBtn();
     });
