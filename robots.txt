@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.bloglist.cn/sitemap.xml
+Sitemap: https://bloglist.cn/sitemap.xml
