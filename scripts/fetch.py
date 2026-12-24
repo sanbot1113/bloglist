@@ -419,6 +419,14 @@ def esc_html(s):
     return html.escape(str(s or ""), quote=True)
 
 
+def fmt_date_no(d):
+    """目录条目日期：近两年内用两位年份（26/12/24）；越界年份保留四位（如置顶文章的 2048）。"""
+    y = d.year
+    if 2000 <= y <= datetime.now().year + 1:
+        return "%02d/%02d/%02d" % (y % 100, d.month, d.day)
+    return "%d/%02d/%02d" % (y, d.month, d.day)
+
+
 def render_static_posts(posts):
     """输出目录式列表（条目前置日期），与 index.html 里的 JS 渲染保持同一结构。"""
     rows = ['    <ul class="toc">']
@@ -428,7 +436,7 @@ def render_static_posts(posts):
         if len(pub) >= 10:
             try:
                 d = datetime.strptime(pub[:10], "%Y-%m-%d")
-                no = "%d年%d月%d日" % (d.year % 100, d.month, d.day)
+                no = fmt_date_no(d)
             except ValueError:
                 pass
         rows.append(

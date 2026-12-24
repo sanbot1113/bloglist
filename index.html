@@ -64,6 +64,7 @@
     --bg:#ffffff; --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#595959;
     --line:#d9d9d9; --line-strong:#737373; --rule:#b3b3b3;
     --accent:#000000; --accent-soft:#f0f0f0;
+    --link:#0b57d0; /* 外部提交入口用蓝色，白底对比度 6.39:1，满足 AA */
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
@@ -71,6 +72,7 @@
     --bg:#000000; --ink:#ffffff; --ink-2:#d4d4d4; --ink-3:#a6a6a6;
     --line:#2e2e2e; --line-strong:#8f8f8f; --rule:#5c5c5c;
     --accent:#ffffff; --accent-soft:#1c1c1c;
+    --link:#8ab4f8; /* 黑底对比度 9.96:1 */
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -100,49 +102,20 @@
   .theme-btn[data-mode="dark"] .i-moon{display:block}
   @media (max-width:600px){ .theme-btn{top:14px;right:14px;width:30px;height:30px} }
 
-  /* 扉页 */
-  header{padding:76px 0 0}
-  @media (max-width:600px){ header{padding:56px 0 0} }
-  .kicker-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 12px}
-  .kicker{margin:0;font-size:13px;letter-spacing:.22em;color:var(--ink-3)}
-  .kicker-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .submit{font-size:13px;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:color .15s,border-color .15s}
-  .submit .arrow{display:inline-block;margin-left:3px;transition:transform .15s}
-  .submit:hover{color:var(--accent);border-bottom-color:var(--accent)}
-  .submit:hover .arrow{transform:translateX(2px)}
+  /* 扉页（header 同时带 .wrap，用 header.wrap 提高优先级，避免 padding 被 .wrap 覆盖） */
+  header.wrap{padding:76px 28px 0}
+  @media (max-width:600px){ header.wrap{padding:56px 18px 0} }
   h1{margin:0;font-weight:700;font-size:42px;line-height:1.25;letter-spacing:.03em}
   .sub{margin:10px 0 0;font-size:17px;color:var(--ink-2)}
   .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-  .stats span{white-space:nowrap}
-  .stats .sep{color:var(--rule)}
-
-  /* 检索（收在首行右侧，不占独立工具条） */
-  .search{position:relative;display:flex;align-items:center}
-  .search .icon{width:14px;height:14px;color:var(--ink-3);margin-right:7px;flex:0 0 auto}
-  .search input{
-    width:168px;height:28px;appearance:none;border:0;border-bottom:1px solid var(--line);border-radius:0;
-    background:transparent;color:var(--ink);font:inherit;font-size:14px;
-    padding:0 20px 0 0;outline:none;
-    transition:border-color .15s,width .2s;
-  }
-  .search input::placeholder{color:var(--ink-3)}
-  .search input:focus{border-bottom-color:var(--accent);width:220px}
-  .search input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.5}
-  .search .hint{position:absolute;right:0;top:7px;font-size:11px;line-height:1;color:var(--ink-3)}
-  @media (max-width:600px){
-    .kicker-actions{flex:1 1 100%;justify-content:space-between;gap:14px}
-    .search{flex:1 1 auto}
-    .search input{width:100%;height:34px;font-size:15px}
-    .search input:focus{width:100%}
-    .search .hint{top:11px}
-  }
 
   /* 目录 */
   /* 目录（main 同时带 .wrap，用 main.wrap 提高优先级，避免被 .wrap 的 padding 覆盖） */
-  main.wrap{padding:36px 0 24px}
+  main.wrap{padding:36px 28px 24px}
+  @media (max-width:600px){ main.wrap{padding:36px 18px 24px} }
   ul.toc{list-style:none;margin:0;padding:0}
   .toc-item{display:flex;align-items:flex-end;gap:12px;padding:8px 0}
-  .toc-item .no{flex:0 0 7.6em;font-size:14px;line-height:1.6;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  .toc-item .no{flex:0 0 auto;min-width:5.8em;font-size:14px;line-height:1.6;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
   .toc-item .t{font-size:19px;line-height:1.6;color:var(--ink);word-break:break-word;transition:color .15s}
   .toc-item .dots{flex:1 1 auto;min-width:16px;height:0;margin-bottom:9px;border-bottom:1px dotted var(--rule);opacity:.8}
   .toc-item .src{flex:0 0 auto;max-width:38%;margin-bottom:4px;font-size:15px;line-height:1.5;color:var(--ink-2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -150,10 +123,11 @@
   .toc-item:hover .dots{opacity:1}
   @media (max-width:600px){
     .toc-item{flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:9px 0}
-    .toc-item .no{flex:0 0 7.6em}
-    .toc-item .t{flex:1 1 0;min-width:0}
+    /* 手机端不显示日期，只留标题与来源 */
+    .toc-item .no{display:none}
+    .toc-item .t{flex:1 1 100%;min-width:0}
     .toc-item .dots{display:none}
-    .toc-item .src{flex:0 0 100%;min-width:0;max-width:none;margin:0;padding-left:calc(7.6em + 12px);font-size:14px;text-align:left}
+    .toc-item .src{flex:0 0 100%;min-width:0;max-width:none;margin:0;padding-left:0;font-size:14px;text-align:left}
   }
 
   /* 更多 / 空态 */
@@ -163,18 +137,30 @@
   .empty .big{font-size:21px;font-weight:700;color:var(--ink);margin-bottom:6px}
   .empty small{color:var(--ink-3);font-size:14px}
 
-  /* 版权页 */
-  footer{border-top:1px solid var(--line);padding:24px 0 64px}
+  /* 版权页（footer 同时带 .wrap，用 footer.wrap 提高优先级） */
+  footer.wrap{border-top:1px solid var(--line);padding:24px 28px 64px}
+  @media (max-width:600px){ footer.wrap{padding:24px 18px 64px} }
   .colophon{margin:0 0 18px;font-size:15px;line-height:1.9;color:var(--ink-2)}
   .colophon a{color:var(--accent);border-bottom:1px solid var(--line-strong)}
   .colophon a:hover{border-bottom-color:var(--accent)}
   .foot-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin:0;font-size:13.5px;letter-spacing:.04em;color:var(--ink-3)}
-  .foot-line .stats{display:inline;white-space:normal;color:inherit}
+  .foot-line .stats{display:inline-flex;flex-wrap:wrap;gap:0 6px;white-space:normal;color:inherit}
   .foot-line .stats b{font-weight:600;color:var(--ink-2)}
-  .foot-line .stats .sep{font-style:normal;color:var(--rule);margin:0 2px}
+  .foot-line .stats .unit{white-space:nowrap}
+  .foot-line .stats .unit + .unit::before{content:"·";color:var(--rule);margin-right:5px}
+  .foot-line .left{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+  .foot-line .left .unit{white-space:nowrap}
   .foot-line a{color:var(--ink-2)}
   .foot-line a:hover{color:var(--accent)}
   .foot-line time{font-variant-numeric:tabular-nums}
+  /* 页脚右下：编者与提交站点 */
+  .foot-line .right{display:inline-flex;align-items:baseline;gap:10px}
+  .foot-line .submit{color:var(--link);white-space:nowrap;border-bottom:1px solid transparent;padding-bottom:1px;transition:border-color .15s}
+  .foot-line .submit:hover{color:var(--link);border-bottom-color:var(--link)}
+  @media (max-width:600px){
+    .foot-line{flex-direction:column;align-items:stretch;gap:8px}
+    .foot-line .right{align-self:flex-end}
+  }
 </style>
 </head>
 <body>
@@ -186,16 +172,6 @@
 </button>
 
 <header class="wrap">
-  <div class="kicker-row">
-    <p class="kicker">文章目录 · Index</p>
-    <div class="kicker-actions">
-      <label class="search">
-        <input id="q" type="search" placeholder="搜索" aria-label="关键词搜索" autocomplete="off">
-        <span class="hint" aria-hidden="true">/</span>
-      </label>
-      <a class="submit" href="https://github.com/xtod/blog-feeds/edit/main/blogs.csv" target="_blank" rel="noopener noreferrer">提交站点</a>
-    </div>
-  </div>
   <h1>按文索骥</h1>
   <p class="sub">独立博客汇总，发现更多有趣的灵魂</p>
 </header>
@@ -205,21 +181,21 @@
     <div id="list-dynamic">
     <!-- STATIC_POSTS_START -->
     <ul class="toc">
-      <li class="toc-item"><span class="no">48年10月23日</span><a class="t" href="https://i.xdc.at/2048/10/24/top-pinned/" target="_blank" rel="noopener noreferrer">【置顶】欢迎来到本站</a><span class="dots" aria-hidden="true"></span><span class="src">xdc&#x27;s Blog</span></li>
-      <li class="toc-item"><span class="no">26年12月24日</span><a class="t" href="https://flowersink.com/blog/blog-detail/139/" target="_blank" rel="noopener noreferrer">2026 年游戏瞬间</a><span class="dots" aria-hidden="true"></span><span class="src">花墨</span></li>
-      <li class="toc-item"><span class="no">26年12月24日</span><a class="t" href="https://luy.li/2026/12/24/ipgeo/" target="_blank" rel="noopener noreferrer">六个免费 IP 库的城市定位实测</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
-      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/" target="_blank" rel="noopener noreferrer">2026 年没读完的书</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
-      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://macin.org/2026/12/23/she-hong-qing-di/" target="_blank" rel="noopener noreferrer">射洪小众文保，别只去青堤洱海</a><span class="dots" aria-hidden="true"></span><span class="src">Macin</span></li>
-      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://luy.li/2026/12/23/sql_performance/" target="_blank" rel="noopener noreferrer">统计查询性能踩坑记</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
-      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://blog.konata.vip/posts/2024-2026-shows-summary/" target="_blank" rel="noopener noreferrer">拖延晚期的 2024～2026 年看剧年终总结</a><span class="dots" aria-hidden="true"></span><span class="src">此方方有限公司</span></li>
-      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="https://www.kulafan.com/816a508e/" target="_blank" rel="noopener noreferrer">把 Waline 从 Vercel 搬到 Cloudflare</a><span class="dots" aria-hidden="true"></span><span class="src">Kulafan Blog</span></li>
-      <li class="toc-item"><span class="no">26年12月23日</span><a class="t" href="http://scateu.github.io/2026/12/23/keynote-capture.html" target="_blank" rel="noopener noreferrer">Keynote Capture：把 Keynote 变成全局剪贴板和闪念收集箱</a><span class="dots" aria-hidden="true"></span><span class="src">Scateu Blog - S.B.</span></li>
-      <li class="toc-item"><span class="no">26年12月22日</span><a class="t" href="https://innei.in/notes/224" target="_blank" rel="noopener noreferrer">世界的两半，关于大睡理论</a><span class="dots" aria-hidden="true"></span><span class="src">Innei</span></li>
-      <li class="toc-item"><span class="no">26年12月22日</span><a class="t" href="https://liangmouyin.com/blog/eating-mutton-on-winter-solstice/" target="_blank" rel="noopener noreferrer">冬至吃羊肉</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
-      <li class="toc-item"><span class="no">26年12月22日</span><a class="t" href="https://blog.codingnow.com/2026/12/soluna.html" target="_blank" rel="noopener noreferrer">在 soluna 上的一些工作</a><span class="dots" aria-hidden="true"></span><span class="src">云风的 BLOG</span></li>
-      <li class="toc-item"><span class="no">26年12月21日</span><a class="t" href="https://manateelazycat.github.io/2026/12/22/deepseek-maybe-repeat-optimization/" target="_blank" rel="noopener noreferrer">解决 Deepseek 重复输出 Maybe</a><span class="dots" aria-hidden="true"></span><span class="src">Andy Stewart</span></li>
-      <li class="toc-item"><span class="no">26年12月21日</span><a class="t" href="https://liangmouyin.com/blog/the-coldest-day-in-shenzhen/" target="_blank" rel="noopener noreferrer">最冷一天</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
-      <li class="toc-item"><span class="no">26年12月21日</span><a class="t" href="https://joyqi.com/ai/programmer-is-history-now.html" target="_blank" rel="noopener noreferrer">程序员已经是个历史名词</a><span class="dots" aria-hidden="true"></span><span class="src">JoyQi</span></li>
+      <li class="toc-item"><span class="no">2048/10/23</span><a class="t" href="https://i.xdc.at/2048/10/24/top-pinned/" target="_blank" rel="noopener noreferrer">【置顶】欢迎来到本站</a><span class="dots" aria-hidden="true"></span><span class="src">xdc&#x27;s Blog</span></li>
+      <li class="toc-item"><span class="no">26/12/24</span><a class="t" href="https://flowersink.com/blog/blog-detail/139/" target="_blank" rel="noopener noreferrer">2026 年游戏瞬间</a><span class="dots" aria-hidden="true"></span><span class="src">花墨</span></li>
+      <li class="toc-item"><span class="no">26/12/24</span><a class="t" href="https://luy.li/2026/12/24/ipgeo/" target="_blank" rel="noopener noreferrer">六个免费 IP 库的城市定位实测</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
+      <li class="toc-item"><span class="no">26/12/23</span><a class="t" href="https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/" target="_blank" rel="noopener noreferrer">2026 年没读完的书</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">26/12/23</span><a class="t" href="https://macin.org/2026/12/23/she-hong-qing-di/" target="_blank" rel="noopener noreferrer">射洪小众文保，别只去青堤洱海</a><span class="dots" aria-hidden="true"></span><span class="src">Macin</span></li>
+      <li class="toc-item"><span class="no">26/12/23</span><a class="t" href="https://luy.li/2026/12/23/sql_performance/" target="_blank" rel="noopener noreferrer">统计查询性能踩坑记</a><span class="dots" aria-hidden="true"></span><span class="src">I am LAZY bones?</span></li>
+      <li class="toc-item"><span class="no">26/12/23</span><a class="t" href="https://blog.konata.vip/posts/2024-2026-shows-summary/" target="_blank" rel="noopener noreferrer">拖延晚期的 2024～2026 年看剧年终总结</a><span class="dots" aria-hidden="true"></span><span class="src">此方方有限公司</span></li>
+      <li class="toc-item"><span class="no">26/12/23</span><a class="t" href="https://www.kulafan.com/816a508e/" target="_blank" rel="noopener noreferrer">把 Waline 从 Vercel 搬到 Cloudflare</a><span class="dots" aria-hidden="true"></span><span class="src">Kulafan Blog</span></li>
+      <li class="toc-item"><span class="no">26/12/23</span><a class="t" href="http://scateu.github.io/2026/12/23/keynote-capture.html" target="_blank" rel="noopener noreferrer">Keynote Capture：把 Keynote 变成全局剪贴板和闪念收集箱</a><span class="dots" aria-hidden="true"></span><span class="src">Scateu Blog - S.B.</span></li>
+      <li class="toc-item"><span class="no">26/12/22</span><a class="t" href="https://innei.in/notes/224" target="_blank" rel="noopener noreferrer">世界的两半，关于大睡理论</a><span class="dots" aria-hidden="true"></span><span class="src">Innei</span></li>
+      <li class="toc-item"><span class="no">26/12/22</span><a class="t" href="https://liangmouyin.com/blog/eating-mutton-on-winter-solstice/" target="_blank" rel="noopener noreferrer">冬至吃羊肉</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">26/12/22</span><a class="t" href="https://blog.codingnow.com/2026/12/soluna.html" target="_blank" rel="noopener noreferrer">在 soluna 上的一些工作</a><span class="dots" aria-hidden="true"></span><span class="src">云风的 BLOG</span></li>
+      <li class="toc-item"><span class="no">26/12/21</span><a class="t" href="https://manateelazycat.github.io/2026/12/22/deepseek-maybe-repeat-optimization/" target="_blank" rel="noopener noreferrer">解决 Deepseek 重复输出 Maybe</a><span class="dots" aria-hidden="true"></span><span class="src">Andy Stewart</span></li>
+      <li class="toc-item"><span class="no">26/12/21</span><a class="t" href="https://liangmouyin.com/blog/the-coldest-day-in-shenzhen/" target="_blank" rel="noopener noreferrer">最冷一天</a><span class="dots" aria-hidden="true"></span><span class="src">梁三川</span></li>
+      <li class="toc-item"><span class="no">26/12/21</span><a class="t" href="https://joyqi.com/ai/programmer-is-history-now.html" target="_blank" rel="noopener noreferrer">程序员已经是个历史名词</a><span class="dots" aria-hidden="true"></span><span class="src">JoyQi</span></li>
     </ul>
     <!-- STATIC_POSTS_END -->
     </div>
@@ -228,15 +204,15 @@
 
 <footer class="wrap">
   <p class="foot-line">
-    <span class="left">更新时间 <time id="updated">—</time><span id="stats" class="stats"></span></span>
-    <span>编者 <a href="https://0x8.net" target="_blank" rel="noopener noreferrer">bbq</a></span>
+    <span class="left"><span class="unit">更新时间 <time id="updated">—</time></span><span id="stats" class="stats"></span></span>
+    <span class="right">编者 <a href="https://0x8.net" target="_blank" rel="noopener noreferrer">bbq</a><a class="submit" href="https://github.com/xtod/blog-feeds/edit/main/blogs.csv" target="_blank" rel="noopener noreferrer">提交站点</a></span>
   </p>
 </footer>
 
 <script>
 (function () {
   var PAGE = 15;
-  var S = { posts: [], meta: {}, q: "", shown: PAGE };
+  var S = { posts: [], meta: {}, shown: PAGE };
   var $ = function (s) { return document.querySelector(s); };
 
   function esc(s) {
@@ -262,19 +238,16 @@
   }
   function dateNo(t) {
     var d = parse(t);
-    return d ? (d.getFullYear() % 100) + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日" : "—";
-  }
-
-  function filtered() {
-    var q = S.q.trim().toLowerCase();
-    if (!q) return S.posts;
-    return S.posts.filter(function (p) {
-      return (p.title + " " + p.source).toLowerCase().indexOf(q) > -1;
-    });
+    if (!d) return "—";
+    var y = d.getFullYear();
+    // 近两年内用两位年份（26/12/24）；越界年份保留四位（如置顶文章的 2048）
+    var lim = new Date().getFullYear() + 1;
+    var ys = (y >= 2000 && y <= lim) ? pad(y % 100) : String(y);
+    return ys + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate());
   }
 
   function render() {
-    var list = filtered();
+    var list = S.posts;
     var shown = list.slice(0, S.shown);
 
     var html = '<ul class="toc">' + shown.map(function (p) {
@@ -285,7 +258,7 @@
     }).join("") + "</ul>";
 
     if (!shown.length) {
-      html = '<div class="empty"><div class="big">目录里没有这一条</div>换个词再找找，或清空检索框看全部条目。</div>';
+      html = '<div class="empty"><div class="big">目录还在准备</div>文章列表暂未生成，稍后再来看看。</div>';
     } else if (list.length > shown.length) {
       html += '<button class="more" id="more">继续翻阅 · 余 ' + (list.length - shown.length) + " 篇</button>";
     }
@@ -297,14 +270,8 @@
 
   function renderStats() {
     var m = S.meta;
-    var stats = [
-      "<b>" + (m.sources || 0) + "</b> 个源",
-      "<b>" + (m.posts || S.posts.length) + "</b> 篇文章"
-    ];
-    // 紧随“更新时间”之后，同一行左侧展示
-    $("#stats").innerHTML = stats.map(function (s) {
-      return '<i class="sep">·</i> ' + s;
-    }).join("");
+    // 左下角只展示更新时间与来源数量，不再显示文章篇数
+    $("#stats").innerHTML = '<span class="unit"><b>' + (m.sources || 0) + "</b> 个源</span>";
 
     var t = $("#updated");
     var d = parse(m.generated_at);
@@ -346,17 +313,6 @@
           "请通过 HTTP 访问（直接双击打开 HTML 读不到数据）。<br><small>" + esc(e.message) + "</small></div>";
       });
   }
-
-  var timer;
-  $("#q").addEventListener("input", function (e) {
-    clearTimeout(timer);
-    var v = e.target.value;
-    timer = setTimeout(function () { S.q = v; S.shown = PAGE; render(); }, 120);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
-    if (e.key === "Escape" && document.activeElement === $("#q")) { $("#q").blur(); }
-  });
 
   var themeBtn = $("#themeToggle");
   if (themeBtn) {
