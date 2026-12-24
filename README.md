@@ -11,10 +11,9 @@
 在 `blogs.csv` 末尾加一行：
 
 ```csv
-名称,https://example.com,https://example.com/feed,1
+名称,https://example.com,https://example.com/feed
 ```
 
 - `feed` 留空时会自动从站点 `<link rel="alternate">` 和常见路径（`/feed`、`/rss.xml`、`/atom.xml`、`/index.xml`）里发现。
-- `enabled` 填 `0` 可临时停用某个源，不删除记录。
 
 :-)

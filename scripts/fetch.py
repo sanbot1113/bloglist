@@ -290,11 +290,9 @@ def load_sources():
             name = (row.get("name") or "").strip()
             site = (row.get("site") or "").strip()
             feed = (row.get("feed") or "").strip()
-            enabled = (row.get("enabled") or "1").strip().lower()
             if not name or not (site or feed):
                 continue
-            if enabled in ("0", "false", "no", "off", "n"):
-                continue
+            # enabled 列已废弃：不再标记源是否可用，需要停用直接删行即可
             key = (site or feed).rstrip("/").lower()
             if key in seen:
                 continue
