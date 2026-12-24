@@ -7,7 +7,7 @@
 <meta name="description" content="独立博客汇总，发现更多有趣的灵魂！">
 <meta name="keywords" content="按文索骥,独立博客,RSS,博客聚合,中文博客,博客订阅,文章汇总">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#f7f5ee">
+<meta name="theme-color" content="#ffffff">
 <script>
 /* 首帧前确定主题，避免闪烁；偏好：auto（默认）/light/dark */
 (function () {
@@ -25,7 +25,7 @@
     var t = resolve(pref());
     d.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (m) m.setAttribute("content", t === "dark" ? "#131311" : "#f7f5ee");
+    if (m) m.setAttribute("content", t === "dark" ? "#000000" : "#ffffff");
     return t;
   }
   apply();
@@ -56,19 +56,21 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"按文索骥","url":"https://bloglist.cn/","inLanguage":"zh-CN","description":"独立博客汇总，发现更多有趣的灵魂！"}
 </script>
 <script type="application/ld+json" id="ld-posts"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b58'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='%23f7f5ee' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1a1a'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light;
-    --bg:#f7f5ee; --ink:#24221c; --ink-2:#56503f; --ink-3:#6b6350;
-    --line:#e2dbca; --line-strong:#877b64; --rule:#c6bda6;
-    --accent:#0f6b58; --accent-soft:#e8efe9;
+    /* 黑白灰高对比度：正文 #1a1a1a / 背景 #ffffff 对比度 17.4:1，均满足 WCAG 2.1 AA（≥4.5:1）甚至 AAA */
+    --bg:#ffffff; --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#595959;
+    --line:#d9d9d9; --line-strong:#737373; --rule:#b3b3b3;
+    --accent:#000000; --accent-soft:#f0f0f0;
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#131311; --ink:#e7e2d6; --ink-2:#ada596; --ink-3:#978e7d;
-    --line:#2c2b26; --line-strong:#837966; --rule:#403e35;
-    --accent:#78c6ad; --accent-soft:#1d2a26;
+    /* 深色模式：纯黑底 + 纯白正文（21:1），辅助文字也保持在 4.5:1 以上 */
+    --bg:#000000; --ink:#ffffff; --ink-2:#d4d4d4; --ink-3:#a6a6a6;
+    --line:#2e2e2e; --line-strong:#8f8f8f; --rule:#5c5c5c;
+    --accent:#ffffff; --accent-soft:#1c1c1c;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -140,11 +142,11 @@
   main.wrap{padding:36px 0 24px}
   ul.toc{list-style:none;margin:0;padding:0}
   .toc-item{display:flex;align-items:flex-end;gap:12px;padding:8px 0}
-  .toc-item .no{flex:0 0 7.6em;font-size:14px;line-height:1.6;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .toc-item .no{flex:0 0 7.6em;font-size:14px;line-height:1.6;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
   .toc-item .t{font-size:19px;line-height:1.6;color:var(--ink);word-break:break-word;transition:color .15s}
   .toc-item .dots{flex:1 1 auto;min-width:16px;height:0;margin-bottom:9px;border-bottom:1px dotted var(--rule);opacity:.8}
   .toc-item .src{flex:0 0 auto;max-width:38%;margin-bottom:4px;font-size:15px;line-height:1.5;color:var(--ink-2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .toc-item:hover .t{color:var(--accent)}
+  .toc-item:hover .t{color:var(--ink-3);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
   .toc-item:hover .dots{opacity:1}
   @media (max-width:600px){
     .toc-item{flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:9px 0}

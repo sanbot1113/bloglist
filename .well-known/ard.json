@@ -1,5 +1,9 @@
 {
   "specVersion": "1.0",
-  "host": "bloglist.cn",
+  "host": {
+    "displayName": "按文索骥 bloglist.cn",
+    "identifier": "bloglist.cn",
+    "documentationUrl": "https://bloglist.cn"
+  },
   "entries": []
 }
