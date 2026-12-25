@@ -35,6 +35,21 @@ jobs:
       - name: Fetch feeds
         run: python scripts/fetch.py --workers 16
 
+      # 抓到的数据先部署到 Workers，再提交仓库。
+      # 注意顺序：github-actions[bot] 用 GITHUB_TOKEN 推送的提交
+      # 不会触发其他 workflow 的 push 事件（防递归），
+      # 所以 deploy.yml 不会因下面的提交自动执行，必须在这里自己部署。
+      - name: Build and deploy to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          mkdir -p public/data
+          cp index.html 404.html llms.txt robots.txt sitemap.xml og-image.png public/
+          cp -r .well-known public/
+          cp data/posts.json data/meta.json data/feeds.json public/data/
+          npx --yes wrangler@4.177.0 whoami
+          npx --yes wrangler@4.177.0 deploy
+
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
@@ -47,5 +62,5 @@ jobs:
             git push
           fi
 
-      # 部署无需在此进行：push 到 main 后
-      # pages.yml 自动发 GitHub Pages，deploy.yml 自动发 Cloudflare Workers
+      # 页面兜底：pages.yml 依赖 push 事件，机器人提交同样不触发它。
+      # 抓取周期内 Pages 版本可能略微落后，属预期（正式站是 Workers）。
